@@ -39,6 +39,7 @@ window.AKNT = (() => {
   }
 
   function formatUSD(amount) {
+    if (amount === null || amount === undefined) return 'Inquire for Price';
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
       currency: 'USD',
@@ -70,7 +71,12 @@ window.AKNT = (() => {
 
   function addToCart(workId, { openDrawer = true, goToCheckout = false } = {}) {
     const work = getWorkById(workId);
-    if (!work) return false;
+    if (!work || work.price === null || work.price === undefined) {
+      if (work) {
+        window.location.href = `mailto:apriltsosie@hotmail.com?subject=${encodeURIComponent(`Price Inquiry: ${work.title}`)}`;
+      }
+      return false;
+    }
 
     const cart = getCart();
     if (!cart.some((i) => i.id === work.id)) {
@@ -139,6 +145,8 @@ window.AKNT = (() => {
      ------------------------------------------------------------------------ */
   function renderArtworkCard(work) {
     const inBag = isInCart(work.id);
+    const hasPrice = work.price !== null && work.price !== undefined;
+    const mailSub = encodeURIComponent(`Price Inquiry: ${work.title}`);
     return `
       <article class="artwork-card" data-work-id="${work.id}">
         <div class="artwork-card__media">
@@ -161,17 +169,15 @@ window.AKNT = (() => {
           <p class="artwork-card__story">${escapeHtml(work.story)}</p>
           <div class="artwork-card__footer">
             <div class="artwork-card__price">
-              ${formatUSD(work.price)}
+              ${hasPrice ? formatUSD(work.price) : '<span style="font-size:1.15rem;">Price on Request</span>'}
               <small>Non-Duplicated</small>
             </div>
             <div class="artwork-card__actions">
-              <button
-                type="button"
-                class="artwork-card__btn ${inBag ? 'in-bag' : ''}"
-                data-add-cart="${work.id}"
-              >
-                ${inBag ? 'In Bag ✓' : 'Add to Cart'}
-              </button>
+              ${
+                hasPrice
+                  ? `<button type="button" class="artwork-card__btn ${inBag ? 'in-bag' : ''}" data-add-cart="${work.id}">${inBag ? 'In Bag ✓' : 'Add to Cart'}</button>`
+                  : `<a href="mailto:apriltsosie@hotmail.com?subject=${mailSub}" class="artwork-card__btn" style="display:inline-flex;align-items:center;">Inquire</a>`
+              }
             </div>
           </div>
         </div>

@@ -88,7 +88,7 @@
         </nav>
         <h1 class="page-banner__title">Original Works Shop</h1>
         <p class="page-banner__lead">
-          All 15 available acrylic paintings by April Kristine Nona Tsosie. Each work is strictly 1 of 1 — never duplicated as prints — and ships with a signed Certificate of Authenticity.
+          All original acrylic paintings by April Kristine Nona Tsosie — priced per her 2025–2026 Studio Art List. Each work is strictly 1 of 1, never duplicated as prints.
         </p>
       </div>
       <div class="navajo-band" style="margin-top:2.4rem;" aria-hidden="true"></div>
@@ -98,10 +98,10 @@
       <div class="container">
         <div class="shop-toolbar">
           <div class="filter-bar" role="tablist" aria-label="Filter by series" id="shopFilterBar">
-            <button type="button" class="filter-chip is-active" data-filter="all">All Originals <span class="filter-chip__num">15</span></button>
-            <button type="button" class="filter-chip" data-filter="manhattan">Manhattan Series <span class="filter-chip__num">6</span></button>
+            <button type="button" class="filter-chip is-active" data-filter="all">All Originals <span class="filter-chip__num">17</span></button>
+            <button type="button" class="filter-chip" data-filter="manhattan">Manhattan Series <span class="filter-chip__num">7</span></button>
             <button type="button" class="filter-chip" data-filter="canyon-water">Canyon &amp; Water <span class="filter-chip__num">6</span></button>
-            <button type="button" class="filter-chip" data-filter="navajo-tapestry">Tapestry &amp; Spirit <span class="filter-chip__num">3</span></button>
+            <button type="button" class="filter-chip" data-filter="navajo-tapestry">Tapestry &amp; Spirit <span class="filter-chip__num">4</span></button>
           </div>
 
           <div class="shop-controls">
@@ -211,8 +211,8 @@
         });
 
         const sortVal = sortSelect?.value || 'featured';
-        if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
-        else if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
+        if (sortVal === 'price-asc') list.sort((a, b) => (a.price ?? 999999) - (b.price ?? 999999));
+        else if (sortVal === 'price-desc') list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
         else if (sortVal === 'year-desc') list.sort((a, b) => Number(b.year) - Number(a.year));
 
         countLabel.textContent = `Showing ${list.length} original artwork${list.length === 1 ? '' : 's'}`;

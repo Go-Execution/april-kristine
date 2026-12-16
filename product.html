@@ -159,9 +159,11 @@
 
       function renderPDP() {
         const added = isInCart(work.id);
+        const hasPrice = work.price !== null && work.price !== undefined;
+        const priceLabel = hasPrice ? formatUSD(work.price) : 'Price on Request';
         const mailSub = encodeURIComponent(`Original Painting Inquiry: ${work.title}`);
         const mailBody = encodeURIComponent(
-          `Hello April,\n\nI am interested in "${work.title}" (${work.dimensions}, ${work.medium}, ${formatUSD(work.price)}).\n\nPlease share availability and shipping details.`
+          `Hello April,\n\nI am interested in "${work.title}" (${work.dimensions}, ${work.medium}, ${priceLabel}).\n\nPlease share availability and shipping details.`
         );
 
         root.innerHTML = `
@@ -179,7 +181,7 @@
             </a>
             <h1 class="pdp-info__title">${escapeHtml(work.title)}</h1>
             <div class="pdp-info__price">
-              ${formatUSD(work.price)}
+              ${priceLabel}
               <small>Strictly 1 of 1 &middot; Non-Duplicated</small>
             </div>
             <p class="pdp-info__story">${escapeHtml(work.story)}</p>
@@ -192,17 +194,23 @@
             </div>
 
             <div class="pdp-actions">
-              <button type="button" class="btn btn--turquoise btn--full" data-add-cart="${work.id}">
-                ${added ? 'In Collector Bag — Open Bag ✓' : 'Add Original to Cart'}
-              </button>
-              <div class="pdp-actions__row">
-                <button type="button" class="btn btn--maroon btn--full" data-buy-now="${work.id}">
-                  Acquire Now &rarr;
-                </button>
-                <a href="mailto:apriltsosie@hotmail.com?subject=${mailSub}&body=${mailBody}" class="btn btn--outline-dark btn--full">
-                  Email April
-                </a>
-              </div>
+              ${
+                hasPrice
+                  ? `<button type="button" class="btn btn--turquoise btn--full" data-add-cart="${work.id}">
+                       ${added ? 'In Collector Bag — Open Bag ✓' : 'Add Original to Cart'}
+                     </button>
+                     <div class="pdp-actions__row">
+                       <button type="button" class="btn btn--maroon btn--full" data-buy-now="${work.id}">
+                         Acquire Now &rarr;
+                       </button>
+                       <a href="mailto:apriltsosie@hotmail.com?subject=${mailSub}&body=${mailBody}" class="btn btn--outline-dark btn--full">
+                         Email April
+                       </a>
+                     </div>`
+                  : `<a href="mailto:apriltsosie@hotmail.com?subject=${mailSub}&body=${mailBody}" class="btn btn--turquoise btn--full">
+                       Inquire with April for Price &amp; Availability &rarr;
+                     </a>`
+              }
             </div>
 
             <div class="pdp-assurance">

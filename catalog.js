@@ -27,7 +27,7 @@ window.AKNT_DATA = (() => {
       shortName: 'Tapestry & Spirit',
       tagline: 'Woven Geometry & Dimensional Transcendence',
       description:
-        'Large-scale meditative compositions incorporating traditional Diné rug designs, sacred cross motifs, and ethereal spirit forms connecting parallel realms of heritage and modern life.'
+        'Meditative compositions incorporating traditional Diné rug designs, sacred cross motifs, and ethereal spirit forms connecting parallel realms of heritage and modern life.'
     }
   ];
 
@@ -38,13 +38,27 @@ window.AKNT_DATA = (() => {
       category: 'manhattan',
       categoryLabel: 'Manhattan Series',
       medium: 'Acrylic on Canvas',
-      dimensions: 'Original Canvas (1.5" Gallery Depth)',
+      dimensions: 'Original Canvas',
       year: '2025',
-      price: 2650,
+      price: 600,
       featured: true,
       image: 'assets/artworks/at-the-water-in-manhattan.jpg',
       story:
         'Where the New York skyline meets turquoise river light beneath a woven Navajo cross band — bridging Diné textile geometry with Manhattan’s waterfront horizon.'
+    },
+    {
+      id: 'manhattan-with-the-wind',
+      title: 'Manhattan with the Wind',
+      category: 'manhattan',
+      categoryLabel: 'Manhattan Series',
+      medium: 'Acrylic on Canvas',
+      dimensions: '20" × 16" × 1.5"',
+      year: '2025',
+      price: 500,
+      featured: false,
+      image: 'assets/artworks/manhattan-with-the-wind.jpg',
+      story:
+        'Sweeping sky-blue atmosphere and geometric blue squares drift above towering canyon-like buildings and reflective waterfront waters.'
     },
     {
       id: 'grey-morning',
@@ -54,7 +68,7 @@ window.AKNT_DATA = (() => {
       medium: 'Acrylic on Canvas',
       dimensions: '40" × 30" × 1.5"',
       year: '2026',
-      price: 3400,
+      price: 1500,
       featured: true,
       image: 'assets/artworks/grey-morning.jpg',
       story:
@@ -68,67 +82,11 @@ window.AKNT_DATA = (() => {
       medium: 'Acrylic on Canvas',
       dimensions: '40" × 30" × 1.5"',
       year: '2026',
-      price: 3400,
+      price: 1500,
       featured: true,
       image: 'assets/artworks/grey-will.jpg',
       story:
         'Vertical warp columns framed in deep maroon and smoky mineral grey, carrying gold directional crosses and an organic central current symbolizing spiritual transcendence.'
-    },
-    {
-      id: 'valley-cut-by-water',
-      title: 'Valley Cut by Water',
-      category: 'canyon-water',
-      categoryLabel: 'Canyon & Water Series',
-      medium: 'Acrylic on Canvas',
-      dimensions: '24" × 30" × 1.5"',
-      year: '2025',
-      price: 2450,
-      featured: true,
-      image: 'assets/artworks/valley-cut-by-water.jpg',
-      story:
-        'Fiery red canyon walls carved through time by a vibrant turquoise-blue river under rose twilight clouds — capturing motion, resilience, and desert stillness.'
-    },
-    {
-      id: 'red-sky-at-morning',
-      title: 'Red Sky at Morning',
-      category: 'manhattan',
-      categoryLabel: 'Manhattan Series',
-      medium: 'Acrylic on Canvas',
-      dimensions: '30" × 24" × 1.5"',
-      year: '2025',
-      price: 2450,
-      featured: true,
-      image: 'assets/artworks/red-sky-at-morning.jpg',
-      story:
-        'An electric vermilion and crimson sky blazes above a blue-and-slate Manhattan skyline reflected in shimmering river currents.'
-    },
-    {
-      id: 'pony',
-      title: 'Pony (Spirit Crossing)',
-      category: 'navajo-tapestry',
-      categoryLabel: 'Navajo Tapestry & Spirit',
-      medium: 'Acrylic on Canvas',
-      dimensions: 'Original Horizontal Canvas',
-      year: '2025',
-      price: 2750,
-      featured: true,
-      image: 'assets/artworks/pony.jpg',
-      story:
-        'Ethereal spirit horses glide above the distant city skyline beneath a turquoise Navajo cross border — evoking childhood memories on the Navajo Nation ranchlands carried into urban space.'
-    },
-    {
-      id: 'manhattan-with-the-wind',
-      title: 'Manhattan with the Wind',
-      category: 'manhattan',
-      categoryLabel: 'Manhattan Series',
-      medium: 'Acrylic on Canvas',
-      dimensions: '20" × 16" × 1.5"',
-      year: '2025',
-      price: 1550,
-      featured: false,
-      image: 'assets/artworks/manhattan-with-the-wind.jpg',
-      story:
-        'Sweeping sky-blue atmosphere and geometric blue squares drift above towering canyon-like buildings and reflective waterfront waters.'
     },
     {
       id: 'where-water-runs-through-rocks',
@@ -138,7 +96,7 @@ window.AKNT_DATA = (() => {
       medium: 'Acrylic on Canvas',
       dimensions: '20" × 24" × 1.5"',
       year: '2025',
-      price: 1850,
+      price: 800,
       featured: false,
       image: 'assets/artworks/where-water-runs-through-rocks.jpg',
       story:
@@ -152,11 +110,25 @@ window.AKNT_DATA = (() => {
       medium: 'Acrylic on Canvas',
       dimensions: '24" × 30" × 1.5"',
       year: '2025',
-      price: 2400,
+      price: 800,
       featured: false,
       image: 'assets/artworks/where-the-water-runs-through-the-rocks-ii.jpg',
       story:
         'Layered architectural rock blocks in ochre, slate, and crimson frame a luminous turquoise current surging toward a vibrant red sky.'
+    },
+    {
+      id: 'valley-cut-by-water',
+      title: 'Valley Cut by Water',
+      category: 'canyon-water',
+      categoryLabel: 'Canyon & Water Series',
+      medium: 'Acrylic on Canvas',
+      dimensions: '24" × 30" × 1.5"',
+      year: '2025',
+      price: 800,
+      featured: true,
+      image: 'assets/artworks/valley-cut-by-water.jpg',
+      story:
+        'Fiery red canyon walls carved through time by a vibrant turquoise-blue river under rose twilight clouds — capturing motion, resilience, and desert stillness.'
     },
     {
       id: 'valley-cut-in-rock-by-river',
@@ -166,7 +138,7 @@ window.AKNT_DATA = (() => {
       medium: 'Acrylic on Canvas',
       dimensions: '24" × 30" × 1.5"',
       year: '2025',
-      price: 2400,
+      price: 800,
       featured: false,
       image: 'assets/artworks/valley-cut-in-rock-by-river.jpg',
       story:
@@ -180,7 +152,7 @@ window.AKNT_DATA = (() => {
       medium: 'Acrylic on Canvas',
       dimensions: '24" × 20" × 1.5"',
       year: '2025',
-      price: 1900,
+      price: 800,
       featured: false,
       image: 'assets/artworks/red-rock.jpg',
       story:
@@ -191,10 +163,10 @@ window.AKNT_DATA = (() => {
       title: 'Coming to the City',
       category: 'manhattan',
       categoryLabel: 'Manhattan Series',
-      medium: 'Acrylic on Canvas (Manhattan Series)',
+      medium: 'Manhattan Series · Acrylic on Canvas',
       dimensions: '18" × 24" × 1.5"',
       year: '2025',
-      price: 1750,
+      price: 400,
       featured: false,
       image: 'assets/artworks/coming-to-the-city.jpg',
       story:
@@ -205,14 +177,42 @@ window.AKNT_DATA = (() => {
       title: 'Leaving the City',
       category: 'manhattan',
       categoryLabel: 'Manhattan Series',
-      medium: 'Acrylic on Canvas (Manhattan Series)',
+      medium: 'Manhattan Series · Acrylic on Canvas',
       dimensions: '18" × 24" × 1.5"',
       year: '2025',
-      price: 1750,
+      price: 400,
       featured: false,
       image: 'assets/artworks/leaving-the-city.jpg',
       story:
         'Deep cobalt, violet, and glowing cyan reflections capture the quiet emotional pull of departing Manhattan and returning to open horizon.'
+    },
+    {
+      id: 'big-knife',
+      title: 'Big Knife',
+      category: 'manhattan',
+      categoryLabel: 'Manhattan Series',
+      medium: 'Acrylic on Canvas',
+      dimensions: '20" × 16" × 1.5"',
+      year: '2025',
+      price: 400,
+      featured: false,
+      image: 'assets/artworks/big-knife.jpg',
+      story:
+        'Framed between dark architectural silhouettes, golden light breaks above city towers and shimmering blue river reflections.'
+    },
+    {
+      id: 'red-sky-at-morning',
+      title: 'Red Sky at Morning',
+      category: 'manhattan',
+      categoryLabel: 'Manhattan Series',
+      medium: 'Acrylic on Canvas',
+      dimensions: '30" × 24" × 1.5"',
+      year: '2025',
+      price: 800,
+      featured: true,
+      image: 'assets/artworks/red-sky-at-morning.jpg',
+      story:
+        'An electric vermilion and crimson sky blazes above a blue-and-slate Manhattan skyline reflected in shimmering river currents.'
     },
     {
       id: 'blue',
@@ -222,11 +222,39 @@ window.AKNT_DATA = (() => {
       medium: 'Acrylic on Canvas',
       dimensions: '24" × 30" × 1.5"',
       year: '2025',
-      price: 2400,
+      price: 900,
       featured: false,
       image: 'assets/artworks/blue.jpg',
       story:
         'Towering clouds in lavender, cerulean, and warm sunlight hover above a luminous blue-water skyline — a meditation on sky, water, and scale.'
+    },
+    {
+      id: 'journey-with-beautiful-intention-and-strength',
+      title: 'Journey with Beautiful Intention and Strength',
+      category: 'navajo-tapestry',
+      categoryLabel: 'Navajo Tapestry & Spirit',
+      medium: 'Acrylic on Canvas',
+      dimensions: "2' × 4' × 1.5\"",
+      year: '2025',
+      price: 1100,
+      featured: true,
+      image: 'assets/artworks/journey-with-beautiful-intention-and-strength.jpg',
+      story:
+        'Four luminous spirit horses journey across warm desert horizons beneath a turquoise Navajo cross border — embodying resilience, intention, and ancestral strength.'
+    },
+    {
+      id: 'pony',
+      title: 'Pony',
+      category: 'navajo-tapestry',
+      categoryLabel: 'Navajo Tapestry & Spirit',
+      medium: 'Acrylic on Canvas',
+      dimensions: 'Original Canvas',
+      year: '2025',
+      price: null,
+      featured: false,
+      image: 'assets/artworks/pony.jpg',
+      story:
+        'Ethereal spirit horses glide above a distant city skyline beneath a turquoise Navajo cross border — uniting Navajo ranchlands with contemporary urban life.'
     },
     {
       id: 'canyon',
@@ -234,9 +262,9 @@ window.AKNT_DATA = (() => {
       category: 'canyon-water',
       categoryLabel: 'Canyon & Water Series',
       medium: 'Acrylic on Canvas',
-      dimensions: 'Original Canvas Study',
+      dimensions: 'Original Canvas',
       year: '2025',
-      price: 1650,
+      price: null,
       featured: false,
       image: 'assets/artworks/canyon.jpg',
       story:
