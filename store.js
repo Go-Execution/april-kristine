@@ -219,12 +219,12 @@ window.AKNT = (() => {
             <ul class="mobile-drawer__links">
               <li><a href="/" data-close-mobile>Home</a></li>
               <li><a href="/shop" data-close-mobile>Shop All Originals</a></li>
-              <li><a href="/category?cat=manhattan" data-close-mobile>Shop by Category</a></li>
-              <li><a href="/#commissions" data-close-mobile>Commissions</a></li>
-              <li><a href="/#exhibitions" data-close-mobile>Exhibitions &amp; Journal</a></li>
-              <li><a href="/#about" data-close-mobile>About the Artist</a></li>
+              <li><a href="/category?cat=manhattan" data-close-mobile>Categories</a></li>
+              <li><a href="/commissions" data-close-mobile>Commissions</a></li>
+              <li><a href="/blog" data-close-mobile>Blog &amp; Exhibitions</a></li>
+              <li><a href="/about" data-close-mobile>About the Artist</a></li>
               <li><a href="/cart" data-close-mobile>Collector Cart</a></li>
-              <li><a href="/#contact" data-close-mobile>Contact</a></li>
+              <li><a href="/contact" data-close-mobile>Contact</a></li>
             </ul>
           </nav>
           <div class="mobile-drawer__footer">
@@ -480,7 +480,7 @@ window.AKNT = (() => {
             }
           });
         },
-        { threshold: 0.1, rootMargin: '0px 0px -20px 0px' }
+        { threshold: 0.02, rootMargin: '120px 0px 120px 0px' }
       );
       revealEls.forEach((el) => observer.observe(el));
     } else {
