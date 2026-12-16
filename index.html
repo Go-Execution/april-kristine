@@ -3,33 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>April Kristine Nona Tsosie | Original Navajo Fine Art &amp; Ceramic Sculpture</title>
+  <title>April Kristine Nona Tsosie | Original Navajo Fine Art &amp; Studio</title>
   <meta
     name="description"
-    content="One-of-a-kind, non-duplicated original paintings, bespoke painting commissions, and hand-built ceramic sculptures by Diné (Navajo) artist April Kristine Nona Tsosie."
+    content="One-of-a-kind, non-duplicated original paintings and bespoke painting commissions by Diné (Navajo) artist April Kristine Nona Tsosie."
   />
-
-  <!-- Google Fonts: Cinzel (Chimayo-inspired chiseled serif wordmark), Cormorant Garamond (editorial display), Plus Jakarta Sans (clean gallery placard typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
-
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Skip Link for Accessibility -->
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Top Utility Announcement Bar (Current Exhibition Notice + Direct Email Link) -->
+  <!-- Top Utility Bar -->
   <div class="utility-bar" role="region" aria-label="Exhibition announcement and direct contact">
     <div class="container utility-bar__inner">
       <div class="utility-bar__exhibition">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span><strong>Current Exhibition:</strong> <em>Earth, Loom &amp; Fire</em> — Santa Fe &amp; Gallup Showcase</span>
-        <a href="#exhibitions" class="utility-bar__link">View Dates &rarr;</a>
+        <span><strong>2026 Collection Live:</strong> 15 One-of-a-Kind Original Canvases Available</span>
+        <a href="/shop" class="utility-bar__link">Shop Collection &rarr;</a>
       </div>
       <div class="utility-bar__contact">
         <a href="mailto:apriltsosie@hotmail.com" class="utility-bar__email">
@@ -45,12 +41,11 @@
     </div>
   </div>
 
-  <!-- Primary Navigation Header (Black Gallery Banner Header with Chimayo Turquoise Wordmark) -->
+  <!-- Primary Navigation Header -->
   <header class="site-header" id="top">
     <div class="container site-header__inner">
-      <a href="#home" class="brand-logo" aria-label="April Kristine Nona Tsosie Home">
+      <a href="/" class="brand-logo" aria-label="April Kristine Nona Tsosie Home">
         <span class="brand-logo__mark" aria-hidden="true">
-          <!-- Subtle Navajo Stepped Diamond Emblem -->
           <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
             <polygon points="20,2 38,20 20,38 2,20" stroke="currentColor" stroke-width="1.6" />
             <polygon points="20,9 31,20 20,31 9,20" stroke="#9B2330" stroke-width="1.4" />
@@ -66,23 +61,18 @@
 
       <nav class="main-nav" aria-label="Primary Navigation">
         <ul class="main-nav__list">
-          <li><a href="#home" class="main-nav__link is-active">Home</a></li>
-          <li><a href="#collection" class="main-nav__link">Works &amp; Shop</a></li>
+          <li><a href="/" class="main-nav__link is-active">Home</a></li>
+          <li><a href="/shop" class="main-nav__link">Shop</a></li>
+          <li><a href="/category?cat=manhattan" class="main-nav__link">Categories</a></li>
           <li><a href="#commissions" class="main-nav__link">Commissions</a></li>
-          <li><a href="#exhibitions" class="main-nav__link">Exhibitions &amp; Journal</a></li>
+          <li><a href="#exhibitions" class="main-nav__link">Exhibitions</a></li>
           <li><a href="#about" class="main-nav__link">About</a></li>
           <li><a href="#contact" class="main-nav__link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button
-          type="button"
-          class="icon-btn email-trigger-btn"
-          id="headerEmailBtn"
-          aria-label="Add to Email List"
-          title="Add to Email List"
-        >
+        <button type="button" class="icon-btn email-trigger-btn" id="headerEmailBtn" aria-label="Add to Email List" title="Add to Email List">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
             <polyline points="22,6 12,13 2,6" />
@@ -90,14 +80,7 @@
           <span class="icon-btn__label">Email List</span>
         </button>
 
-        <button
-          type="button"
-          class="cart-btn"
-          id="openCartBtn"
-          aria-label="Open Collector Bag"
-          aria-controls="cartDrawer"
-          aria-expanded="false"
-        >
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open Collector Bag" aria-controls="cartDrawer" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
             <path d="M3 6h18" />
@@ -107,14 +90,7 @@
           <span class="cart-btn__count" id="cartCount">0</span>
         </button>
 
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menuToggle"
-          aria-label="Toggle navigation menu"
-          aria-controls="mobileDrawer"
-          aria-expanded="false"
-        >
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-controls="mobileDrawer" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -123,60 +99,15 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-    <div class="mobile-drawer__backdrop" data-close-mobile></div>
-    <div class="mobile-drawer__panel">
-      <div class="mobile-drawer__head">
-        <span class="mobile-drawer__brand">APRIL KRISTINE NONA TSOSIE</span>
-        <button type="button" class="drawer-close" data-close-mobile aria-label="Close menu">&times;</button>
-      </div>
-      <nav aria-label="Mobile Navigation">
-        <ul class="mobile-drawer__links">
-          <li><a href="#home" data-close-mobile>Home</a></li>
-          <li><a href="#collection" data-close-mobile>Original Works &amp; Shop</a></li>
-          <li><a href="#commissions" data-close-mobile>Painting Commissions</a></li>
-          <li><a href="#exhibitions" data-close-mobile>Exhibitions &amp; Studio Journal</a></li>
-          <li><a href="#about" data-close-mobile>About the Artist</a></li>
-          <li><a href="#contact" data-close-mobile>Contact &amp; Inquiries</a></li>
-        </ul>
-      </nav>
-      <div class="mobile-drawer__footer">
-        <button type="button" class="btn btn--turquoise btn--full" data-open-email data-close-mobile>
-          Add to Email List
-        </button>
-        <div class="mobile-drawer__direct">
-          <a href="mailto:apriltsosie@hotmail.com">apriltsosie@hotmail.com</a>
-          <a href="tel:+15055144702">(505) 514-4702</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Persistent Right-Edge "Add to Email List" Function Tab (Requested Explicitly in Brief) -->
-  <button
-    type="button"
-    class="email-list-tab"
-    id="emailListTab"
-    aria-controls="emailDrawer"
-    aria-expanded="false"
-    aria-label="Add to Email List"
-  >
-    <span class="email-list-tab__diamond" aria-hidden="true"></span>
-    <span class="email-list-tab__text">Add to Email List</span>
-  </button>
-
   <main id="main-content">
     <!-- ================================================================
-         SECTION 1: HOME / BLACK BANNER HERO WITH NAVAJO RUG WATERMARK
+         SECTION 1: BLACK BANNER HERO WITH NAVAJO RUG WATERMARK
     ================================================================= -->
     <section class="hero" id="home" aria-labelledby="heroTitle">
-      <!-- Architectural Navajo Rug Watermark Backdrop (SVG woven geometry on Jet Black Banner) -->
       <div class="hero__watermark" aria-hidden="true">
         <svg class="hero__rug-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none">
           <defs>
             <pattern id="navajo-hero-weave" x="0" y="0" width="240" height="240" patternUnits="userSpaceOnUse">
-              <!-- Outer Stepped Diamond -->
               <path
                 d="M120 12 L138 30 L138 42 L156 42 L156 60 L174 60 L174 78 L192 78 L192 96 L210 96 L228 120
                    L210 144 L192 144 L192 162 L174 162 L174 180 L156 180 L156 198 L138 198 L138 210 L120 228
@@ -186,39 +117,30 @@
                 stroke-width="1.2"
                 opacity="0.22"
               />
-              <!-- Inner Cochineal Maroon Diamond -->
               <path
                 d="M120 48 L156 84 L192 120 L156 156 L120 192 L84 156 L48 120 L84 84 Z"
                 stroke="#A52432"
                 stroke-width="1.3"
                 opacity="0.28"
               />
-              <!-- Center Cross & Lozenge -->
               <polygon points="120,88 152,120 120,152 88,120" stroke="#2EB5B2" stroke-width="1" opacity="0.24" />
               <path d="M120 104 V136 M104 120 H136" stroke="#D8D0C4" stroke-width="1" opacity="0.16" />
-              <!-- Corner Serrated Terraces -->
               <path d="M0 0 L36 0 L36 18 L18 18 L18 36 L0 36 Z" stroke="#A52432" stroke-width="1" opacity="0.22" />
               <path d="M240 0 L204 0 L204 18 L222 18 L222 36 L240 36 Z" stroke="#A52432" stroke-width="1" opacity="0.22" />
               <path d="M0 240 L36 240 L36 222 L18 222 L18 204 L0 204 Z" stroke="#A52432" stroke-width="1" opacity="0.22" />
               <path d="M240 240 L204 240 L204 222 L222 222 L222 204 L240 204 Z" stroke="#A52432" stroke-width="1" opacity="0.22" />
-              <!-- Horizontal Warp Rhythm -->
-              <line x1="0" y1="120" x2="12" y2="120" stroke="#2EB5B2" stroke-width="1" opacity="0.2" />
-              <line x1="228" y1="120" x2="240" y2="120" stroke="#2EB5B2" stroke-width="1" opacity="0.2" />
             </pattern>
           </defs>
           <rect width="1200" height="720" fill="url(#navajo-hero-weave)" />
         </svg>
       </div>
-
-      <!-- Subtle Radial Gallery Spotlight -->
       <div class="hero__glow" aria-hidden="true"></div>
 
       <div class="container hero__grid">
         <div class="hero__content reveal">
-          <!-- Chimayo-Inspired Signature Turquoise Crest Banner -->
           <div class="hero__crest">
             <span class="hero__crest-line" aria-hidden="true"></span>
-            <span class="hero__crest-eyebrow">DINÉ (NAVAJO) FINE ART &middot; NEW MEXICO</span>
+            <span class="hero__crest-eyebrow">DINÉ (NAVAJO) ARTIST &middot; NEW MEXICO &amp; NEW YORK</span>
           </div>
 
           <h1 class="hero__title" id="heroTitle">
@@ -227,13 +149,13 @@
           </h1>
 
           <p class="hero__lead">
-            One-of-a-kind, <strong>never-duplicated original paintings</strong>, bespoke painting commissions, and
-            hand-built ceramic sculptures — rooted in Navajo heritage and bold contemporary expression.
+            One-of-a-kind, <strong>non-duplicated original paintings</strong>, bespoke commissions, and sculptural
+            works — weaving traditional Navajo rug geometry together with the living horizons of New Mexico and New York.
           </p>
 
           <div class="hero__actions">
-            <a href="#collection" class="btn btn--turquoise">
-              Acquire Original Works
+            <a href="/shop" class="btn btn--turquoise">
+              Shop Original Works
               <span aria-hidden="true">&rarr;</span>
             </a>
             <a href="#commissions" class="btn btn--outline-light">
@@ -247,17 +169,16 @@
               <dd>1 / 1 Strictly Original</dd>
             </div>
             <div class="provenance-stat">
-              <dt>Disciplines</dt>
-              <dd>Canvas &amp; Ceramic Sculpture</dd>
+              <dt>Practice</dt>
+              <dd>20+ Years Fine Art</dd>
             </div>
             <div class="provenance-stat">
-              <dt>Authenticity</dt>
-              <dd>Signed Certificate Included</dd>
+              <dt>Collections</dt>
+              <dd>15 Available Originals</dd>
             </div>
           </dl>
         </div>
 
-        <!-- Asymmetric Gallery Frame Showcase -->
         <div class="hero__visual reveal">
           <div class="hero-frame">
             <div class="hero-frame__badge">
@@ -265,51 +186,75 @@
               <span>Non-Duplicated Work</span>
             </div>
             <figure class="hero-frame__figure">
-              <img
-                src="assets/hero-painting.jpg"
-                alt="Original contemporary Navajo acrylic and mixed-media painting in obsidian black, Chimayo turquoise, and deep maroon red"
-                width="640"
-                height="800"
-                fetchpriority="high"
-              />
+              <a href="/product?id=at-the-water-in-manhattan" aria-label="View At the Water in Manhattan">
+                <img
+                  src="assets/artworks/at-the-water-in-manhattan.jpg"
+                  alt="At the Water in Manhattan — original acrylic painting on canvas by April Kristine Nona Tsosie"
+                  width="640"
+                  height="800"
+                  fetchpriority="high"
+                />
+              </a>
               <figcaption class="hero-frame__placard">
                 <div>
-                  <span class="placard__title"><em>Sacred Mesa &amp; Turquoise Sky</em></span>
-                  <span class="placard__meta">Acrylic &amp; Mixed Media on Linen &middot; 36 &times; 48 in</span>
+                  <span class="placard__title"><em>At the Water in Manhattan</em></span>
+                  <span class="placard__meta">Acrylic on Canvas &middot; 2025</span>
                 </div>
-                <button
-                  type="button"
-                  class="placard__action"
-                  data-quick-view="work-1"
-                >
-                  Inspect Work &rarr;
-                </button>
+                <a href="/product?id=at-the-water-in-manhattan" class="placard__action">
+                  View Work &rarr;
+                </a>
               </figcaption>
             </figure>
           </div>
         </div>
       </div>
 
-      <!-- Woven Navajo Geometric Divider Strip -->
       <div class="navajo-band" aria-hidden="true"></div>
     </section>
 
     <!-- ================================================================
-         SECTION 2: SERVICES / PRODUCTS (E-COMMERCE GALLERY CATALOG)
+         SECTION 2: SHOP BY CATEGORY (3 AUTHENTIC SERIES)
     ================================================================= -->
-    <section class="section section--linen watermark-linen" id="collection" aria-labelledby="collectionHeading">
+    <section class="section section--linen watermark-linen" id="categories" aria-labelledby="categoriesHeading">
       <div class="container">
         <div class="section-header section-header--split reveal">
           <div>
-            <span class="eyebrow">Original Collection &amp; Collector Shop</span>
-            <h2 class="section-title" id="collectionHeading">
-              One-of-a-Kind Works.<br /><em>Never Duplicated.</em>
+            <span class="eyebrow">Explore by Series</span>
+            <h2 class="section-title" id="categoriesHeading">
+              Browse the Collection by <em>Series</em>
             </h2>
           </div>
           <div class="section-header__aside">
             <p>
-              Every painting and ceramic sculpture leaves the studio as a singular original — no giclée prints, no
-              editions. Each acquisition includes insured fine-art crating and a hand-signed Certificate of Authenticity.
+              Each series reflects a distinct chapter of April’s creative life — from river walks in Manhattan to the
+              red sandstone canyons of New Mexico and traditional Diné rug motifs.
+            </p>
+            <a href="/shop" class="text-action">View All 15 Originals in Shop &rarr;</a>
+          </div>
+        </div>
+
+        <div class="category-grid reveal" id="homeCategoryGrid">
+          <!-- Hydrated from AKNT.CATEGORIES -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: FEATURED ORIGINAL PAINTINGS (SHOP PREVIEW)
+    ================================================================= -->
+    <section class="section section--linen watermark-linen" style="padding-top:0;" id="collection" aria-labelledby="collectionHeading">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="eyebrow">Selected Originals &middot; 2025&ndash;2026</span>
+            <h2 class="section-title" id="collectionHeading">
+              Featured Paintings.<br /><em>Never Duplicated.</em>
+            </h2>
+          </div>
+          <div class="section-header__aside">
+            <p>
+              Every canvas is signed and strictly one of one. Click any painting to view full dimensions on its product
+              page, or add directly to your Collector Bag.
             </p>
             <div class="payment-trust-strip" aria-label="Accepted payment methods">
               <span>Secure Checkout:</span>
@@ -321,25 +266,16 @@
           </div>
         </div>
 
-        <!-- Category Filter Bar -->
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter artwork collection">
-          <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="all">
-            All Originals <span class="filter-chip__num">5</span>
-          </button>
-          <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="painting">
-            Original Paintings <span class="filter-chip__num">3</span>
-          </button>
-          <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="sculpture">
-            Ceramic Sculptures <span class="filter-chip__num">2</span>
-          </button>
+        <div class="gallery-grid" id="homeFeaturedGrid">
+          <!-- Hydrated with featured originals from catalog.js -->
         </div>
 
-        <!-- Artwork Grid (Hydrated & Interactive via script.js) -->
-        <div class="gallery-grid" id="artworkGrid" aria-live="polite">
-          <!-- Rendered from ARTWORKS catalog in script.js for synchronized cart & sold-in-bag states -->
+        <div style="text-align:center; margin-top:2.8rem;" class="reveal">
+          <a href="/shop" class="btn btn--maroon">
+            Explore Full Shop (All 15 Original Paintings) &rarr;
+          </a>
         </div>
 
-        <!-- Provenance Guarantee Strip -->
         <div class="guarantee-strip reveal">
           <div class="guarantee-item">
             <span class="guarantee-item__icon" aria-hidden="true">&#9670;</span>
@@ -359,7 +295,7 @@
             <span class="guarantee-item__icon" aria-hidden="true">&#9670;</span>
             <div>
               <h3>Direct from the Artist</h3>
-              <p>Acquire directly from April Kristine Nona Tsosie’s New Mexico studio with signed provenance.</p>
+              <p>Acquire directly from April Kristine Nona Tsosie with a hand-signed Certificate of Authenticity.</p>
             </div>
           </div>
         </div>
@@ -367,7 +303,7 @@
     </section>
 
     <!-- ================================================================
-         SECTION 3: PAINTING COMMISSIONS (BOLD MAROON & OBSIDIAN FEATURE)
+         SECTION 4: PAINTING COMMISSIONS
     ================================================================= -->
     <section class="section section--obsidian watermark-obsidian" id="commissions" aria-labelledby="commissionsHeading">
       <div class="navajo-band navajo-band--top" aria-hidden="true"></div>
@@ -379,9 +315,8 @@
               Commission a One-of-a-Kind Painting
             </h2>
             <p class="commissions-lead">
-              Invite a singular piece of contemporary Diné storytelling into your home, private collection, or
-              architectural space. April accepts a limited number of custom painting commissions each season so every
-              canvas receives unhurried focus.
+              Invite a singular piece of contemporary Diné storytelling into your home or private collection. April
+              also creates custom ceramic sculptures and accepts select painting commissions each season.
             </p>
 
             <div class="commission-tiers">
@@ -390,13 +325,9 @@
                   <span class="tier-card__label">Intimate Study</span>
                   <span class="tier-card__size">18 &times; 24 in</span>
                 </div>
-                <p class="tier-card__price">Starting at $1,450</p>
+                <p class="tier-card__price">Starting at $1,650</p>
                 <p class="tier-card__desc">Ideal for studies, private libraries, and curated entryway walls. 4–5 weeks.</p>
-                <button
-                  type="button"
-                  class="tier-card__btn"
-                  data-select-commission="Intimate Study (18 × 24 in — starting at $1,450)"
-                >
+                <button type="button" class="tier-card__btn" data-select-commission="Intimate Study (18 × 24 in — starting at $1,650)">
                   Request This Format &rarr;
                 </button>
               </article>
@@ -405,15 +336,11 @@
                 <div class="tier-card__badge">Most Requested</div>
                 <div class="tier-card__top">
                   <span class="tier-card__label">Collector Centerpiece</span>
-                  <span class="tier-card__size">36 &times; 48 in</span>
+                  <span class="tier-card__size">30 &times; 40 in</span>
                 </div>
                 <p class="tier-card__price">Starting at $3,200</p>
-                <p class="tier-card__desc">Statement linen canvas with custom color dialogue and progress studio photos. 6–8 weeks.</p>
-                <button
-                  type="button"
-                  class="tier-card__btn"
-                  data-select-commission="Collector Centerpiece (36 × 48 in — starting at $3,200)"
-                >
+                <p class="tier-card__desc">Statement gallery canvas with custom palette dialogue and studio progress photos. 6–8 weeks.</p>
+                <button type="button" class="tier-card__btn" data-select-commission="Collector Centerpiece (30 × 40 in — starting at $3,200)">
                   Request This Format &rarr;
                 </button>
               </article>
@@ -421,22 +348,17 @@
               <article class="tier-card">
                 <div class="tier-card__top">
                   <span class="tier-card__label">Architectural Scale</span>
-                  <span class="tier-card__size">48 &times; 60 in+</span>
+                  <span class="tier-card__size">24 &times; 48 in+</span>
                 </div>
                 <p class="tier-card__price">Custom Quote</p>
                 <p class="tier-card__desc">Monumental canvas or diptych created in partnership with collectors &amp; interior designers.</p>
-                <button
-                  type="button"
-                  class="tier-card__btn"
-                  data-select-commission="Architectural Scale (48 × 60 in+ — Custom Quote)"
-                >
+                <button type="button" class="tier-card__btn" data-select-commission="Architectural Scale (24 × 48 in+ — Custom Quote)">
                   Discuss Your Space &rarr;
                 </button>
               </article>
             </div>
           </div>
 
-          <!-- 3-Step Commission Process Timeline -->
           <div class="commissions-process reveal">
             <div class="process-panel">
               <h3 class="process-panel__title">How a Commission Unfolds</h3>
@@ -445,30 +367,21 @@
                   <span class="process-step__num">01</span>
                   <div>
                     <h4>Vision, Space &amp; Story</h4>
-                    <p>
-                      Share your room dimensions, lighting, and emotional resonance. We align on canvas scale, palette
-                      direction, and timeline — secured with a 50% studio retainer.
-                    </p>
+                    <p>Share your room dimensions, lighting, and palette direction — secured with a 50% studio retainer.</p>
                   </div>
                 </li>
                 <li class="process-step">
                   <span class="process-step__num">02</span>
                   <div>
                     <h4>Creation &amp; Studio Check-In</h4>
-                    <p>
-                      April develops your one-of-a-kind composition in acrylics and mixed media, sharing curated
-                      work-in-progress studio photographs before final varnishing.
-                    </p>
+                    <p>April develops your one-of-a-kind composition on gallery canvas, sharing curated progress photographs.</p>
                   </div>
                 </li>
                 <li class="process-step">
                   <span class="process-step__num">03</span>
                   <div>
                     <h4>Signing &amp; Insured Delivery</h4>
-                    <p>
-                      Upon your final approval and balance settlement, your original work is signed, documented with a
-                      non-duplication certificate, and shipped ready to hang.
-                    </p>
+                    <p>Upon final approval and balance settlement, your original work is signed and shipped ready to hang.</p>
                   </div>
                 </li>
               </ol>
@@ -476,7 +389,7 @@
               <div class="process-panel__cta">
                 <div>
                   <span class="process-panel__spots">2 Commission Slots Open This Quarter</span>
-                  <p>Have a custom ceramic sculpture concept? Mention it in your note.</p>
+                  <p>Looking for a custom ceramic sculpture? Mention it in your inquiry.</p>
                 </div>
                 <a href="#contact" class="btn btn--maroon" data-select-commission="Custom Commission Consultation">
                   Start Commission Inquiry
@@ -490,7 +403,7 @@
     </section>
 
     <!-- ================================================================
-         SECTION 4: CURRENT EXHIBITIONS & STUDIO JOURNAL (BLOG)
+         SECTION 5: EXHIBITIONS & STUDIO JOURNAL (BLOG)
     ================================================================= -->
     <section class="section section--linen watermark-linen" id="exhibitions" aria-labelledby="exhibitionsHeading">
       <div class="container">
@@ -498,13 +411,12 @@
           <div>
             <span class="eyebrow">Exhibitions &amp; Studio Journal</span>
             <h2 class="section-title" id="exhibitionsHeading">
-              Current Exhibitions &amp; Dispatches from the Studio
+              Current Exhibitions &amp; Studio Dispatches
             </h2>
           </div>
           <div class="section-header__aside">
             <p>
-              Stay updated on live gallery shows, seasonal New Mexico openings, and notes from the easel and kiln.
-              Want private opening invitations first?
+              Follow upcoming gallery showcases, openings in New York and New Mexico, and studio reflections.
             </p>
             <button type="button" class="text-action" data-open-email>
               Join the Collector Email List &rarr;
@@ -512,21 +424,20 @@
           </div>
         </div>
 
-        <!-- Current & Upcoming Exhibitions Ledger -->
         <div class="exhibition-board reveal" aria-label="Exhibition Schedule">
           <article class="exhibition-row exhibition-row--current">
             <div class="exhibition-row__status">
-              <span class="status-pill status-pill--live">Now On View</span>
-              <span class="exhibition-row__dates">Oct 18 &ndash; Jan 24</span>
+              <span class="status-pill status-pill--live">2026 Showcase</span>
+              <span class="exhibition-row__dates">Current Series</span>
             </div>
             <div class="exhibition-row__info">
-              <h3>Earth, Loom &amp; Fire: Contemporary Diné Canvas and Clay</h3>
-              <p>Canyon Road Contemporary Showcase &middot; Santa Fe, New Mexico</p>
-              <span class="exhibition-row__note">Featuring six new non-duplicated large-scale canvases and three burnished stoneware sculptures.</span>
+              <h3>Woven Realities: Manhattan Rivers &amp; New Mexico Horizons</h3>
+              <p>New York &amp; New Mexico Studio Collections</p>
+              <span class="exhibition-row__note">Featuring the 2025–2026 Manhattan Series, Canyon &amp; Water Series, and 40" × 30" Grey Tapestry works.</span>
             </div>
             <div class="exhibition-row__cta">
-              <a href="#contact" class="btn btn--outline-dark btn--sm" data-select-inquiry="Exhibition / Curatorial Inquiry" data-select-note="RSVP & viewing details for Earth, Loom & Fire (Santa Fe)">
-                Request Viewing
+              <a href="/shop" class="btn btn--outline-dark btn--sm">
+                View Works in Shop
               </a>
             </div>
           </article>
@@ -534,12 +445,12 @@
           <article class="exhibition-row">
             <div class="exhibition-row__status">
               <span class="status-pill status-pill--upcoming">Upcoming</span>
-              <span class="exhibition-row__dates">Mar 6 &ndash; Apr 19</span>
+              <span class="exhibition-row__dates">Spring 2026</span>
             </div>
             <div class="exhibition-row__info">
-              <h3>Generations of Light: Native Women in Modern Abstraction</h3>
-              <p>Southwest Heritage Cultural Center &middot; Albuquerque &amp; Gallup, NM</p>
-              <span class="exhibition-row__note">Opening reception &amp; artist talk on March 6 at 6:00 PM MST.</span>
+              <h3>Generations of Light: Contemporary Native Abstraction</h3>
+              <p>Santa Fe &amp; Gallup Regional Showcase &middot; New Mexico</p>
+              <span class="exhibition-row__note">Join the collector email list for opening reception dates and early preview links.</span>
             </div>
             <div class="exhibition-row__cta">
               <button type="button" class="btn btn--outline-dark btn--sm" data-open-email>
@@ -554,90 +465,95 @@
               <span class="exhibition-row__dates">Past Group Shows</span>
             </div>
             <div class="exhibition-row__info">
-              <h3>Code Talker Descendants &amp; Contemporary Urban Indigenous Showcases</h3>
-              <p>Michael Gorman Gallery (Taos) &middot; Denver Art Museum Community Projects &middot; NoMAA Gallery (NYC)</p>
-              <span class="exhibition-row__note">Honoring ancestral courage, Navajo ranchlands, and modern Native identity.</span>
+              <h3>Code Talker Descendants &amp; Contemporary Indigenous Exhibitions</h3>
+              <p>Michael Gorman Gallery (Taos) &middot; Denver Art Museum Projects &middot; NoMAA Gallery (NYC)</p>
+              <span class="exhibition-row__note">Two decades of painting rooted in Diné culture, land, and transcendence.</span>
             </div>
             <div class="exhibition-row__cta">
-              <a href="#contact" class="btn btn--ghost-dark btn--sm" data-select-inquiry="Exhibition / Curatorial Inquiry" data-select-note="Press / Curatorial CV request">
-                Curatorial CV &rarr;
+              <a href="#contact" class="btn btn--ghost-dark btn--sm" data-select-inquiry="Exhibition / Curatorial Inquiry" data-select-note="Curatorial / Press CV request">
+                Curatorial Inquiry &rarr;
               </a>
             </div>
           </article>
         </div>
 
-        <!-- Studio Journal / Blog Cards -->
         <div class="journal-block">
           <div class="journal-block__head reveal">
             <h3 class="subsection-title">From the Studio Journal</h3>
-            <span class="subsection-note">Stories of pigment, clay, and Diné visual heritage</span>
+            <span class="subsection-note">2026 Artist Statement &amp; Studio Reflections</span>
           </div>
-
-          <div class="journal-grid" id="journalGrid">
-            <!-- Populated cleanly via script.js so clicking opens the full readable article drawer -->
-          </div>
+          <div class="journal-grid" id="journalGrid"></div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-         SECTION 5: ABOUT THE ARTIST
+         SECTION 6: ABOUT US (APRIL'S PORTRAIT + 2026 ARTIST STATEMENT)
     ================================================================= -->
     <section class="section section--obsidian watermark-obsidian" id="about" aria-labelledby="aboutHeading">
       <div class="navajo-band navajo-band--top" aria-hidden="true"></div>
       <div class="container about-grid">
         <div class="about-media reveal">
-          <div class="about-frame">
+          <div class="about-frame about-frame--portrait">
             <img
-              src="assets/artist-studio.jpg"
-              alt="April Kristine Nona Tsosie's Southwestern art studio workbench with turquoise and maroon pigments, brushes, and clay sculpting tools"
-              width="800"
-              height="600"
+              src="assets/artworks/april-tsosie-portrait.jpg"
+              alt="Portrait of Diné (Navajo) artist April Kristine Nona Tsosie"
+              width="600"
+              height="800"
               loading="lazy"
             />
             <div class="about-frame__caption">
-              <span>STUDIO PRACTICE</span>
-              <strong>Paint &middot; Earth &middot; Non-Duplicated Form</strong>
+              <span>THE ARTIST</span>
+              <strong>April Kristine Nona Tsosie</strong>
             </div>
           </div>
           <blockquote class="about-quote">
-            “Every canvas and every vessel carries a moment that cannot be repeated. Just as no two hand-woven Navajo
-            rugs are ever identical, each work I create exists only once in the world.”
-            <cite>&mdash; April Kristine Nona Tsosie</cite>
+            “The tapestries we weave with our lives are the culmination of piecing ourselves together.”
+            <cite>&mdash; April Kristine Nona Tsosie, Artist Statement 2026</cite>
           </blockquote>
         </div>
 
         <div class="about-copy reveal">
-          <span class="eyebrow eyebrow--turquoise">About the Artist</span>
+          <span class="eyebrow eyebrow--turquoise">About the Artist &middot; 2026 Statement</span>
           <h2 class="section-title section-title--light" id="aboutHeading">
-            Rooted in the Navajo Nation. Expressed in Pigment &amp; Clay.
+            Diné Heritage, Lenape Terrain &amp; Woven Realities.
           </h2>
           <p>
-            <strong>April Kristine Nona Tsosie</strong> is a Diné (Navajo) painter and ceramic sculptor whose work
-            bridges ancestral Southwestern memory with bold contemporary form. Shaped by childhood summers spent on her
-            grandparents’ ranch south of Gallup, New Mexico — tending cornfields, sheep, horses, and watching the high
-            desert sky transform at dusk — her visual language pulses with elemental color: obsidian night, sacred
-            turquoise, and deep cochineal maroon.
+            My most recent series of work has evolved from my time spent here in New York as a <strong>Diné (Navajo)
+            artist</strong>. Originally, I am from New Mexico. I have been painting for over 20 years, and have drawn
+            heavily on my Native American culture and background as the foundation of my artwork. Since moving to New
+            York, I have been deeply influenced by my surroundings.
           </p>
           <p>
-            Working primarily in rich acrylics, mixed media, and hand-built sculptural clay, April commits every piece
-            to absolute singularity. Her paintings are strictly one-of-a-kind and never reproduced as prints, offering
-            collectors a deeply personal, unrepeatable connection to the artist’s hand.
+            I have come to love daily walks along the rivers, and think about the Lenape footprints that I walk in. I
+            walk on the same earth they have walked upon, and I see the terrain we share. I have related to the Lenape
+            as fellow Native Americans and recognize their origin and ancestry. This personal connection gives me a
+            sense of peace and familiarity, even though we stretch across the continent in place and time. It is this
+            familiarity that comes to the surface as I paint in my tiny studio: I paint myself here, and I bring my
+            culture and my heritage and my personal history to my canvas.
+          </p>
+          <p>
+            Themes across my body of work focus on <strong>transcendence</strong>: the evolution of the spirit and the
+            soul. Ethereal shapes and directional movement of the paint illustrate the fluidity of how we can ‘see’
+            evolution, connection, and transcendence. To connect these different dimensions, I incorporate traditional
+            Navajo rug designs into my paintings to literally and figuratively weave together different realms of
+            realities — describing my reality of being a Native American woman artist living in New York, painting
+            known and unknown realities.
           </p>
 
           <div class="about-pillars">
             <div class="pillar">
-              <span class="pillar__label">Heritage</span>
-              <p>Diné (Navajo) visual traditions translated through contemporary abstraction and geometric rhythm.</p>
+              <span class="pillar__label">20+ Years Painting</span>
+              <p>From New Mexico ranchlands to a New York studio — uniting ancestral memory with present space.</p>
             </div>
             <div class="pillar">
-              <span class="pillar__label">Mediums</span>
-              <p>Non-duplicated original canvas paintings, custom collector commissions, and sculptural ceramics.</p>
+              <span class="pillar__label">Originality Promise</span>
+              <p>Every painting is one of a kind and never duplicated, alongside select ceramic sculptures.</p>
             </div>
           </div>
 
           <div class="about-actions">
-            <a href="#collection" class="btn btn--turquoise">Explore Available Works</a>
+            <a href="/shop" class="btn btn--turquoise">Explore Available Works</a>
             <a href="mailto:apriltsosie@hotmail.com" class="btn btn--outline-light">
               Email April Directly
             </a>
@@ -648,7 +564,7 @@
     </section>
 
     <!-- ================================================================
-         SECTION 6: CONTACT & COLLECTOR INQUIRIES
+         SECTION 7: CONTACT & INQUIRIES
     ================================================================= -->
     <section class="section section--linen watermark-linen" id="contact" aria-labelledby="contactHeading">
       <div class="container contact-grid">
@@ -659,7 +575,7 @@
           </h2>
           <p class="contact-info__lead">
             Whether you are acquiring an available original, commissioning a bespoke canvas, or reaching out regarding
-            an exhibition or gallery representation, April responds personally from the studio.
+            an exhibition, April responds personally from the studio.
           </p>
 
           <div class="contact-cards">
@@ -689,12 +605,10 @@
             </a>
           </div>
 
-          <!-- Inline Collector Mailing List Callout -->
           <div class="collector-inline-box">
             <h3>Prefer Early Access to New Releases?</h3>
             <p>
-              Original paintings and fired ceramic sculptures are released to email list collectors 48 hours before
-              public listing.
+              Original paintings and exhibitions are shared with email list collectors before public listing.
             </p>
             <button type="button" class="btn btn--maroon btn--sm" data-open-email>
               Add My Name to the Email List &rarr;
@@ -702,11 +616,9 @@
           </div>
         </div>
 
-        <!-- Inquiry Form -->
         <div class="contact-form-wrap reveal">
           <form class="studio-form" id="contactForm" novalidate>
             <h3 class="studio-form__title">Send a Studio Message</h3>
-
             <div class="form-row">
               <div class="form-group">
                 <label for="inquiryName">Full Name <span aria-hidden="true">*</span></label>
@@ -717,7 +629,6 @@
                 <input type="email" id="inquiryEmail" name="email" required placeholder="you@example.com" autocomplete="email" />
               </div>
             </div>
-
             <div class="form-row">
               <div class="form-group">
                 <label for="inquiryPhone">Phone (Optional)</label>
@@ -734,7 +645,6 @@
                 </select>
               </div>
             </div>
-
             <div class="form-group">
               <label for="inquiryMessage">Message &amp; Details <span aria-hidden="true">*</span></label>
               <textarea
@@ -742,15 +652,13 @@
                 name="message"
                 rows="5"
                 required
-                placeholder="Tell April about the artwork you're drawn to, desired canvas dimensions, colors, or exhibition details..."
+                placeholder="Tell April about the painting you're drawn to, desired canvas dimensions, colors, or exhibition details..."
               ></textarea>
             </div>
-
             <label class="checkbox-field">
               <input type="checkbox" id="inquirySubscribe" name="subscribe" checked />
               <span>Also add me to April’s Email List for exhibition openings &amp; new original works.</span>
             </label>
-
             <div class="studio-form__footer">
               <button type="submit" class="btn btn--turquoise btn--full">Send Inquiry to April</button>
               <p class="form-helper">
@@ -758,7 +666,6 @@
                 <a href="mailto:apriltsosie@hotmail.com?subject=Studio%20Inquiry%20%E2%80%94%20April%20Kristine%20Nona%20Tsosie">apriltsosie@hotmail.com</a>
               </p>
             </div>
-
             <div class="form-feedback" id="contactFeedback" role="status" aria-live="polite" hidden></div>
           </form>
         </div>
@@ -766,14 +673,12 @@
     </section>
   </main>
 
-  <!-- ================================================================
-       FOOTER (JET BLACK WITH TURQUOISE WORDMARK & NAVAJO WATERMARK)
-  ================================================================= -->
+  <!-- Footer -->
   <footer class="site-footer watermark-obsidian">
     <div class="navajo-band navajo-band--top" aria-hidden="true"></div>
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
-        <a href="#home" class="brand-logo">
+        <a href="/" class="brand-logo">
           <span class="brand-logo__mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
               <polygon points="20,2 38,20 20,38 2,20" stroke="currentColor" stroke-width="1.6" />
@@ -787,53 +692,40 @@
           </span>
         </a>
         <p class="site-footer__bio">
-          One-of-a-kind, non-duplicated Navajo fine art paintings, bespoke commissions, and sculptural ceramics crafted
-          in New Mexico.
+          One-of-a-kind, non-duplicated Navajo fine art paintings, bespoke commissions, and sculptural works.
         </p>
       </div>
 
       <div class="site-footer__col">
-        <h4>Explore</h4>
+        <h4>Shop &amp; Explore</h4>
         <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#collection">Original Paintings &amp; Ceramics</a></li>
-          <li><a href="#commissions">Painting Commissions</a></li>
-          <li><a href="#exhibitions">Current Exhibitions &amp; Journal</a></li>
+          <li><a href="/shop">Shop All Originals</a></li>
+          <li><a href="/category?cat=manhattan">Manhattan Series</a></li>
+          <li><a href="/category?cat=canyon-water">Canyon &amp; Water Series</a></li>
+          <li><a href="/category?cat=navajo-tapestry">Navajo Tapestry &amp; Spirit</a></li>
           <li><a href="#about">About the Artist</a></li>
         </ul>
       </div>
 
       <div class="site-footer__col">
-        <h4>Studio &amp; Collectors</h4>
+        <h4>Collector Tools</h4>
         <ul>
+          <li><a href="/cart">Collector Cart</a></li>
+          <li><a href="/checkout">Checkout</a></li>
           <li><a href="mailto:apriltsosie@hotmail.com">apriltsosie@hotmail.com</a></li>
           <li><a href="tel:+15055144702">(505) 514-4702</a></li>
           <li><button type="button" class="footer-link-btn" data-open-email>Add to Email List</button></li>
-          <li><button type="button" class="footer-link-btn" id="footerOpenCart">View Collector Bag</button></li>
         </ul>
       </div>
     </div>
 
     <div class="container site-footer__bottom">
       <p>&copy; <span id="currentYear">2026</span> April Kristine Nona Tsosie. All original works &amp; designs reserved.</p>
-      <p class="site-footer__provenance">Every painting &amp; ceramic sculpture is a 1/1 non-duplicated original.</p>
+      <p class="site-footer__provenance">Every painting is a 1/1 non-duplicated original.</p>
     </div>
   </footer>
 
-  <!-- ================================================================
-       MODAL 1: ARTWORK QUICK-VIEW & PROVENANCE INSPECTOR
-  ================================================================= -->
-  <div class="modal" id="artworkModal" role="dialog" aria-modal="true" aria-labelledby="modalArtworkTitle" hidden>
-    <div class="modal__backdrop" data-close-modal></div>
-    <div class="modal__dialog modal__dialog--artwork">
-      <button type="button" class="drawer-close modal__close" data-close-modal aria-label="Close artwork details">&times;</button>
-      <div class="artwork-modal__grid" id="artworkModalBody"></div>
-    </div>
-  </div>
-
-  <!-- ================================================================
-       MODAL 2: STUDIO JOURNAL (BLOG) ARTICLE READER
-  ================================================================= -->
+  <!-- Studio Journal Modal -->
   <div class="modal" id="journalModal" role="dialog" aria-modal="true" aria-labelledby="journalModalTitle" hidden>
     <div class="modal__backdrop" data-close-modal></div>
     <div class="modal__dialog modal__dialog--article">
@@ -842,98 +734,135 @@
     </div>
   </div>
 
-  <!-- ================================================================
-       DRAWER 1: E-COMMERCE COLLECTOR BAG & PAYMENT CHECKOUT
-  ================================================================= -->
-  <aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
-    <div class="side-drawer__backdrop" data-close-cart></div>
-    <div class="side-drawer__panel">
-      <div class="side-drawer__head">
-        <div>
-          <span class="eyebrow eyebrow--turquoise">Collector Acquisition</span>
-          <h2 id="cartDrawerTitle">Your Collector Bag</h2>
-        </div>
-        <button type="button" class="drawer-close" data-close-cart aria-label="Close bag">&times;</button>
-      </div>
+  <script src="catalog.js"></script>
+  <script src="store.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const { CATEGORIES, ARTWORKS, JOURNAL_POSTS, renderArtworkCard, escapeHtml, closeAllOverlays } = window.AKNT;
 
-      <div class="side-drawer__body" id="cartBody">
-        <!-- Hydrated dynamically by script.js -->
-      </div>
+      // Render 3 Category Cards
+      const catGrid = document.getElementById('homeCategoryGrid');
+      if (catGrid) {
+        catGrid.innerHTML = CATEGORIES.map((cat) => {
+          const works = ARTWORKS.filter((w) => w.category === cat.slug);
+          const thumb = works[0]?.image || 'assets/artworks/at-the-water-in-manhattan.jpg';
+          return `
+            <a href="/category?cat=${encodeURIComponent(cat.slug)}" class="category-card">
+              <div class="category-card__media">
+                <img src="${thumb}" alt="${escapeHtml(cat.name)}" loading="lazy" />
+              </div>
+              <div class="category-card__body">
+                <span class="category-card__count">${works.length} Original Paintings</span>
+                <h3 class="category-card__title">${escapeHtml(cat.name)}</h3>
+                <p class="category-card__desc">${escapeHtml(cat.description)}</p>
+                <span class="category-card__cta">Browse Series &rarr;</span>
+              </div>
+            </a>
+          `;
+        }).join('');
+      }
 
-      <div class="side-drawer__foot" id="cartFooter">
-        <!-- Checkout summary & payment view toggle -->
-      </div>
-    </div>
-  </aside>
+      // Render 6 Featured Artworks
+      const featuredGrid = document.getElementById('homeFeaturedGrid');
+      const renderHomeWorks = () => {
+        if (!featuredGrid) return;
+        const featured = ARTWORKS.filter((w) => w.featured);
+        featuredGrid.innerHTML = featured.map(renderArtworkCard).join('');
+      };
+      renderHomeWorks();
+      window.addEventListener('aknt:cart-updated', renderHomeWorks);
 
-  <!-- ================================================================
-       DRAWER 2: "ADD TO EMAIL LIST" COLLECTOR SUBSCRIPTION DRAWER
-  ================================================================= -->
-  <aside class="side-drawer" id="emailDrawer" role="dialog" aria-modal="true" aria-labelledby="emailDrawerTitle" hidden>
-    <div class="side-drawer__backdrop" data-close-email></div>
-    <div class="side-drawer__panel side-drawer__panel--email">
-      <div class="side-drawer__head">
-        <div>
-          <span class="eyebrow eyebrow--turquoise">Collector’s Circle</span>
-          <h2 id="emailDrawerTitle">Add to Email List</h2>
-        </div>
-        <button type="button" class="drawer-close" data-close-email aria-label="Close email list drawer">&times;</button>
-      </div>
+      // Render Studio Journal
+      const journalGrid = document.getElementById('journalGrid');
+      if (journalGrid) {
+        journalGrid.innerHTML = JOURNAL_POSTS.map(
+          (post) => `
+            <article class="journal-card reveal is-visible">
+              <div class="journal-card__meta">
+                <span>${escapeHtml(post.tag)}</span>
+                <span>${escapeHtml(post.date)}</span>
+              </div>
+              <h4 class="journal-card__title">${escapeHtml(post.title)}</h4>
+              <p class="journal-card__excerpt">${escapeHtml(post.excerpt)}</p>
+              <button type="button" class="journal-card__read" data-read-post="${post.id}">
+                Read Journal Entry &rarr;
+              </button>
+            </article>
+          `
+        ).join('');
+      }
 
-      <div class="side-drawer__body">
-        <p class="email-drawer__lead">
-          Receive private previews of new <strong>one-of-a-kind paintings</strong>, ceramic kiln firings, and
-          invitations to upcoming exhibitions by April Kristine Nona Tsosie.
-        </p>
+      // Journal modal handler
+      document.addEventListener('click', (e) => {
+        const readBtn = e.target.closest('[data-read-post]');
+        if (readBtn) {
+          const post = JOURNAL_POSTS.find((p) => p.id === readBtn.dataset.readPost);
+          const modal = document.getElementById('journalModal');
+          const body = document.getElementById('journalModalBody');
+          if (post && modal && body) {
+            closeAllOverlays();
+            body.innerHTML = `
+              <span class="eyebrow">${escapeHtml(post.tag)} &middot; ${escapeHtml(post.date)} &middot; ${escapeHtml(post.readTime)}</span>
+              <h2 id="journalModalTitle">${escapeHtml(post.title)}</h2>
+              ${post.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+              <div style="margin-top:2rem; padding-top:1.25rem; border-top:1px solid var(--ink-border); display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center; justify-content:space-between;">
+                <span style="font-size:0.84rem; color:var(--ink-muted);">April Kristine Nona Tsosie</span>
+                <button type="button" class="btn btn--maroon btn--sm" data-open-email>Join Email List for Updates</button>
+              </div>
+            `;
+            modal.hidden = false;
+            document.body.classList.add('no-scroll');
+          }
+          return;
+        }
 
-        <ul class="email-perks">
-          <li>48-hour collector preview before works go public</li>
-          <li>Current &amp; upcoming exhibition dates and opening receptions</li>
-          <li>Seasonal commission availability notices</li>
-        </ul>
+        const commBtn = e.target.closest('[data-select-commission]');
+        if (commBtn) {
+          const typeEl = document.getElementById('inquiryType');
+          const msgEl = document.getElementById('inquiryMessage');
+          if (typeEl) typeEl.value = 'Painting Commission Request';
+          if (msgEl) {
+            msgEl.value = `Hello April,\n\nI would love to inquire about commissioning a one-of-a-kind painting (${commBtn.dataset.selectCommission}). Here is a bit about my space:\n`;
+          }
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+          setTimeout(() => msgEl?.focus(), 450);
+          return;
+        }
 
-        <form class="studio-form studio-form--dark" id="emailListForm" novalidate>
-          <div class="form-group">
-            <label for="subName">Your Name</label>
-            <input type="text" id="subName" name="name" required placeholder="First &amp; Last Name" />
-          </div>
+        const inqBtn = e.target.closest('[data-select-inquiry]');
+        if (inqBtn) {
+          const typeEl = document.getElementById('inquiryType');
+          const msgEl = document.getElementById('inquiryMessage');
+          if (typeEl) typeEl.value = inqBtn.dataset.selectInquiry;
+          if (msgEl && inqBtn.dataset.selectNote) msgEl.value = `Hello April,\n\n${inqBtn.dataset.selectNote}.\n`;
+          document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
 
-          <div class="form-group">
-            <label for="subEmail">Email Address <span aria-hidden="true">*</span></label>
-            <input type="email" id="subEmail" name="email" required placeholder="you@example.com" />
-          </div>
+      // Contact form
+      const contactForm = document.getElementById('contactForm');
+      const contactFeedback = document.getElementById('contactFeedback');
+      contactForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inquiryName')?.value.trim();
+        const email = document.getElementById('inquiryEmail')?.value.trim();
+        const type = document.getElementById('inquiryType')?.value || 'Studio Inquiry';
+        const message = document.getElementById('inquiryMessage')?.value.trim();
+        const subscribe = document.getElementById('inquirySubscribe')?.checked;
 
-          <fieldset class="interest-fieldset">
-            <legend>I’m most interested in:</legend>
-            <label class="checkbox-field checkbox-field--dark">
-              <input type="checkbox" name="interest" value="Original Paintings" checked />
-              <span>Original 1/1 Paintings</span>
-            </label>
-            <label class="checkbox-field checkbox-field--dark">
-              <input type="checkbox" name="interest" value="Ceramic Sculptures" checked />
-              <span>Ceramic Sculptures</span>
-            </label>
-            <label class="checkbox-field checkbox-field--dark">
-              <input type="checkbox" name="interest" value="Exhibitions" checked />
-              <span>Exhibition Openings &amp; Events</span>
-            </label>
-            <label class="checkbox-field checkbox-field--dark">
-              <input type="checkbox" name="interest" value="Commissions" />
-              <span>Private Painting Commissions</span>
-            </label>
-          </fieldset>
-
-          <button type="submit" class="btn btn--turquoise btn--full">Add Me to the Email List</button>
-          <p class="email-privacy">No spam — only curated studio &amp; exhibition announcements. Unsubscribe anytime.</p>
-          <div class="form-feedback form-feedback--dark" id="emailListFeedback" role="status" aria-live="polite" hidden></div>
-        </form>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="script.js"></script>
+        if (!name || !email || !email.includes('@') || !message) {
+          contactFeedback.hidden = false;
+          contactFeedback.classList.add('form-feedback--error');
+          contactFeedback.textContent = 'Please fill in your name, a valid email address, and your message.';
+          return;
+        }
+        contactFeedback.hidden = false;
+        contactFeedback.classList.remove('form-feedback--error');
+        contactFeedback.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>. Your <strong>${escapeHtml(type)}</strong> is ready${subscribe ? ' and you were added to the Collector Email List' : ''}. <a href="mailto:apriltsosie@hotmail.com?subject=${encodeURIComponent(type + ' from ' + name)}&body=${encodeURIComponent(message + '\n\nReply to: ' + email)}" style="color:var(--maroon); text-decoration:underline; font-weight:700;">Open in Email App &rarr;</a>`;
+        contactForm.reset();
+        window.AKNT.showToast('Studio inquiry prepared — thank you!');
+      });
+    });
+  </script>
 </body>
 </html>
