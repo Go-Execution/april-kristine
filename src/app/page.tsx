@@ -132,7 +132,7 @@ export default async function HomePage() {
         <div className="container">
           <div className="section-header section-header--split reveal">
             <div>
-              <span className="eyebrow">Explore by Series</span>
+              <span className="eyebrow">Series Synopsis &amp; Collections</span>
               <h2 className="section-title" id="categoriesHeading">
                 Browse the Collection by <em>Series</em>
               </h2>

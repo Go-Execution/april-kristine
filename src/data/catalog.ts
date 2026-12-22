@@ -52,7 +52,7 @@ export const CATEGORIES: CategoryInfo[] = [
     shortName: 'Manhatta Series',
     tagline: 'Manhatta Meets Manhattan · Past & Present',
     description:
-      'Manhatta is the original name of Manhattan, given by the Lenape Tribe of North America. This series envelopes the space and time of the original inhabitants of this land and what it looks like now — cohesion of historical past and present.'
+      'Manhatta is the original name of Manhattan, given by the Lenape Tribe of North America. Manhatta is a series of work that envelopes the space and time the original inhabitants of this land and what it looks like now. This series is about cohesion and the historical elements of the past and the present. Manhatta meets Manhattan.'
   },
   {
     slug: 'canyon-water',
@@ -60,15 +60,15 @@ export const CATEGORIES: CategoryInfo[] = [
     shortName: 'Canyon Series',
     tagline: 'The Power of Water & Diné Creation Stories',
     description:
-      'Developed around the power of water and its place in Diné creation stories — spanning life-giving serenity and peace to fierce waters that carve canyons and mirror the matrix of our modern urban terrain.'
+      'Canyon Series developed around the power of water and its place in Diné creation stories, as well as in other cultures around the world. The power of water spans life giving serenity and peace, to life taking rageful waters that incite fear and restlessness. Water creates and destroys landscapes and canyons embody what water can create. The landscape of the canyons create a matrix of the current urban terrain of buildings and the natural environment created by water.'
   },
   {
     slug: 'navajo-tapestry',
     name: 'Diné / Navajo Tapestry',
-    shortName: 'Navajo Tapestry',
+    shortName: 'Diné / Navajo Tapestry',
     tagline: 'Woven Geometry & Transcendence of Soul',
     description:
-      'Centered on transcendence and the free movement of spiritual elements as shape and color — rising freely above distinctive Navajo rug boundaries to honor evolution of the soul.'
+      'This series is about transcendence and the movement of spiritual element defined as shape and color. These shapes move freely above the distinctive Navajo rug patterns that create hard line boundaries that cannot contain the spiritual movement taking place. This series honors evolution as not a direction of up and down: transcendence is about free movement of one’s soul.'
   }
 ];
 
@@ -394,6 +394,10 @@ export const EXHIBITIONS: ExhibitionItem[] = [
 ];
 
 export const ARTIST_RESUME = {
+  name: 'April Kristine Nona Tsosie',
+  address: '11-14 35th Avenue, #703, Astoria, NY 11106',
+  email: 'apriltsosie@hotmail.com',
+  phone: '505-514-4702',
   location: 'Astoria, NY · Originally New Mexico',
   education: [
     { school: 'School of the Art Institute of Chicago (SAIC)', detail: 'Fine Art Degree, Chicago, Illinois · 2007' },

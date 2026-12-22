@@ -188,14 +188,32 @@ export default function AboutPage() {
 
           <div className="section-header section-header--split reveal" style={{ marginTop: '4rem' }}>
             <div>
-              <span className="eyebrow eyebrow--turquoise">2026 Art Resume &middot; {ARTIST_RESUME.location}</span>
-              <h2 className="section-title section-title--light">Curriculum Vitae (2000&ndash;2026)</h2>
+              <span className="eyebrow eyebrow--turquoise">2026 Art Resume &middot; Curriculum Vitae</span>
+              <h2 className="section-title section-title--light">Artist Resume (2000&ndash;2026)</h2>
             </div>
             <div className="section-header__aside">
               <p>
                 Education, museum fellowships, selected solo and group exhibitions across New York, Denver, Chicago,
                 and Santa Fe.
               </p>
+            </div>
+          </div>
+
+          <div className="resume-contact-card reveal">
+            <div>
+              <span className="eyebrow eyebrow--turquoise">Artist &amp; Studio Contact</span>
+              <h3 className="resume-contact-card__name">{ARTIST_RESUME.name}</h3>
+              <p className="resume-contact-card__address">{ARTIST_RESUME.address}</p>
+            </div>
+            <div className="resume-contact-card__links">
+              <a href={`mailto:${ARTIST_RESUME.email}`} className="resume-contact-pill">
+                <span>Email</span>
+                <strong>{ARTIST_RESUME.email}</strong>
+              </a>
+              <a href="tel:15055144702" className="resume-contact-pill">
+                <span>Phone</span>
+                <strong>(505) 514-4702</strong>
+              </a>
             </div>
           </div>
 
