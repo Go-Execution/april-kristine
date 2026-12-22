@@ -1,0 +1,145 @@
+import type { Metadata } from 'next';
+import React from 'react';
+import Link from 'next/link';
+
+export const metadata: Metadata = {
+  title: 'About the Artist',
+  description:
+    'Read the 2026 Artist Statement and biography of Diné (Navajo) painter and ceramic sculptor April Kristine Nona Tsosie.'
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <section className="page-banner watermark-obsidian">
+        <div className="container page-banner__inner">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link> <span>/</span> <span>About the Artist</span>
+          </nav>
+          <span className="eyebrow eyebrow--turquoise">Diné (Navajo) Painter &amp; Ceramic Sculptor</span>
+          <h1 className="page-banner__title">About April Kristine Nona Tsosie</h1>
+          <p className="page-banner__lead">
+            Over 20 years of painting rooted in New Mexico heritage, New York river walks, and traditional Navajo woven geometry.
+          </p>
+        </div>
+        <div className="navajo-band" style={{ marginTop: '2.2rem' }} aria-hidden="true"></div>
+      </section>
+
+      <section className="section section--linen watermark-linen">
+        <div className="container about-grid">
+          <div className="about-media reveal">
+            <div className="about-frame about-frame--portrait">
+              <img
+                src="/assets/artworks/april-tsosie-portrait.jpg"
+                alt="Portrait of Diné (Navajo) artist April Kristine Nona Tsosie"
+                width={600}
+                height={800}
+              />
+              <div className="about-frame__caption">
+                <span>THE ARTIST</span>
+                <strong>April Kristine Nona Tsosie</strong>
+              </div>
+            </div>
+            <blockquote className="about-quote" style={{ background: 'var(--obsidian)', color: 'var(--text-light)' }}>
+              “The tapestries we weave with our lives are the culmination of piecing ourselves together.”
+              <cite>&mdash; April Kristine Nona Tsosie, Artist Statement 2026</cite>
+            </blockquote>
+          </div>
+
+          <div className="about-copy reveal" style={{ color: 'var(--ink)' }}>
+            <span className="eyebrow">Artist Statement &middot; 2026</span>
+            <h2 className="section-title" style={{ marginBottom: '1.25rem' }}>
+              Weaving Known &amp; Unknown Realities
+            </h2>
+            <p style={{ color: 'var(--ink-muted)' }}>
+              My most recent series of work has evolved from my time spent here in New York as a{' '}
+              <strong>Diné (Navajo) artist</strong>. Originally, I am from New Mexico. I have been painting for over 20
+              years, and have drawn heavily on my Native American culture and background as the foundation of my
+              artwork. Since moving to New York, I have been deeply influenced by my surroundings.
+            </p>
+            <p style={{ color: 'var(--ink-muted)' }}>
+              I have come to love daily walks along the rivers, and think about the Lenape footprints that I walk in. I
+              walk on the same earth they have walked upon, and I see the terrain we share. I have related to the Lenape
+              as fellow Native Americans and recognize their origin and ancestry. This personal connection gives me a
+              sense of peace and familiarity, even though we stretch across the continent in place and time. It is this
+              familiarity that comes to the surface as I paint in my tiny studio: I paint myself here, and I bring my
+              culture and my heritage and my personal history to my canvas.
+            </p>
+            <p style={{ color: 'var(--ink-muted)' }}>
+              Themes across my body of work focus on <strong>transcendence</strong>: the evolution of the spirit and the
+              soul. Ethereal shapes and directional movement of the paint illustrate the fluidity of how we can ‘see’
+              evolution, connection and transcendence. Movement across and within different dimensions depict growth,
+              change and movement. To connect these different dimensions, I incorporate traditional Navajo rug designs into
+              my paintings to literally and figuratively weave together different realms of realities. I extend this
+              metaphor to pictorially describe my reality of weaving together what I know of being a Native American
+              woman artist, living in New York, painting known and unknown realities.
+            </p>
+            <p style={{ color: 'var(--ink-muted)' }}>
+              What I hope to achieve is to duplicate a feeling that I hope everyone has experienced; maintaining their
+              own cultural and spiritual identities while weaving that dimension with the space and time they occupy
+              now. I hope to have others connect their personal histories with their present places. The tapestries we
+              weave with our lives are the culmination of piecing ourselves together.
+            </p>
+
+            <div className="about-actions" style={{ marginTop: '2rem' }}>
+              <Link href="/shop" className="btn btn--turquoise">
+                Explore Original Paintings
+              </Link>
+              <Link href="/commissions" className="btn btn--maroon">
+                Commission a Work
+              </Link>
+              <Link href="/contact" className="btn btn--outline-dark">
+                Contact Studio
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--obsidian watermark-obsidian">
+        <div className="navajo-band navajo-band--top" aria-hidden="true"></div>
+        <div className="container">
+          <div className="section-header section-header--split reveal">
+            <div>
+              <span className="eyebrow eyebrow--turquoise">Practice &amp; Provenance</span>
+              <h2 className="section-title section-title--light">Three Pillars of the Studio</h2>
+            </div>
+          </div>
+          <div
+            className="guarantee-strip"
+            style={{ marginTop: '1.5rem', border: '1px solid var(--obsidian-border)', borderLeft: '4px solid var(--turquoise)' }}
+          >
+            <div className="guarantee-item">
+              <span className="guarantee-item__icon" aria-hidden="true">
+                &#9670;
+              </span>
+              <div>
+                <h3>1 / 1 Non-Duplicated Originals</h3>
+                <p>Every painting is created once and never reproduced into prints or mass editions.</p>
+              </div>
+            </div>
+            <div className="guarantee-item">
+              <span className="guarantee-item__icon" aria-hidden="true">
+                &#9670;
+              </span>
+              <div>
+                <h3>Acrylic &amp; Ceramic Sculpture</h3>
+                <p>Alongside expressive canvases, April crafts singular ceramic sculptural forms.</p>
+              </div>
+            </div>
+            <div className="guarantee-item">
+              <span className="guarantee-item__icon" aria-hidden="true">
+                &#9670;
+              </span>
+              <div>
+                <h3>New Mexico &amp; New York</h3>
+                <p>Bridging Southwest canyon lands, Navajo weaving heritage, and New York’s river horizons.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="navajo-band" aria-hidden="true"></div>
+      </section>
+    </>
+  );
+}

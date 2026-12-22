@@ -34,9 +34,9 @@
   --text-light-muted: #b7ada4;
 
   /* Typography */
-  --font-wordmark: 'Cinzel', Georgia, serif;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-wordmark: var(--font-cinzel), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Rhythm & Radii */
   --container: 1240px;
@@ -2347,8 +2347,8 @@ button {
 
 /* Scroll Reveal Animation */
 .reveal {
-  opacity: 0;
-  transform: translateY(20px);
+  opacity: 1;
+  transform: none;
   transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
