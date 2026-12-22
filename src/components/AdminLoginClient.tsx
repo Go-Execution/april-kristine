@@ -5,9 +5,12 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 
+const DEFAULT_STUDIO_EMAIL = 'apriltsosie@hotmail.com';
+
 export default function AdminLoginClient() {
   const router = useRouter();
-  const [email, setEmail] = useState('apriltsosie@hotmail.com');
+  const [useEmailMode, setUseEmailMode] = useState(false);
+  const [email, setEmail] = useState(DEFAULT_STUDIO_EMAIL);
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -18,8 +21,9 @@ export default function AdminLoginClient() {
     setLoading(true);
     try {
       const supabase = createClient();
+      const loginEmail = useEmailMode ? email.trim() : DEFAULT_STUDIO_EMAIL;
       const { data, error: signInErr } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
+        email: loginEmail,
         password
       });
 
@@ -67,24 +71,28 @@ export default function AdminLoginClient() {
             Admin Sign In
           </h1>
           <p style={{ margin: '0 0 1.65rem', color: 'var(--text-light-muted)', fontSize: '0.92rem' }}>
-            Upload new paintings &amp; ceramic sculptures, manage 1/1 availability, and review collector orders.
+            Enter the temporary studio password to manage paintings, upload new works, and review collector orders.
           </p>
 
           <form className="studio-form studio-form--dark" onSubmit={handleLogin}>
-            <div className="form-group">
-              <label htmlFor="adminEmail">Studio Email</label>
-              <input
-                type="email"
-                id="adminEmail"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-              />
-            </div>
+            {useEmailMode && (
+              <div className="form-group">
+                <label htmlFor="adminEmail">Studio Email</label>
+                <input
+                  type="email"
+                  id="adminEmail"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                />
+              </div>
+            )}
 
             <div className="form-group">
-              <label htmlFor="adminPassword">Password</label>
+              <label htmlFor="adminPassword">
+                {useEmailMode ? 'Password' : 'Temporary Studio Password'}
+              </label>
               <input
                 type="password"
                 id="adminPassword"
@@ -99,6 +107,17 @@ export default function AdminLoginClient() {
             <button type="submit" className="btn btn--turquoise btn--full" disabled={loading}>
               {loading ? 'Signing In...' : 'Open Studio Dashboard'}
             </button>
+
+            <div style={{ marginTop: '1rem', textAlign: 'center' }}>
+              <button
+                type="button"
+                className="footer-link-btn"
+                style={{ fontSize: '0.8rem', color: 'var(--text-light-muted)', textDecoration: 'underline' }}
+                onClick={() => setUseEmailMode((prev) => !prev)}
+              >
+                {useEmailMode ? 'Use Temporary Password Only' : 'Switch to Email + Password Sign-In'}
+              </button>
+            </div>
 
             {error && (
               <div className="form-feedback form-feedback--dark" style={{ marginTop: '1rem', borderLeftColor: 'var(--maroon-rich)' }}>
