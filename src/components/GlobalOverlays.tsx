@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { formatUSD } from '@/data/catalog';
+import { formatUSD, SOCIAL_LINKS } from '@/data/catalog';
 import { useStore } from '@/context/StoreContext';
 
 export default function GlobalOverlays() {
@@ -141,6 +141,12 @@ export default function GlobalOverlays() {
             <div className="mobile-drawer__direct">
               <a href="mailto:apriltsosie@hotmail.com">apriltsosie@hotmail.com</a>
               <a href="tel:+15055144702">(505) 514-4702</a>
+              <a href={SOCIAL_LINKS.facebook} target="_blank" rel="noopener noreferrer">
+                Facebook Page
+              </a>
+              <a href={SOCIAL_LINKS.instagram} target="_blank" rel="noopener noreferrer">
+                Instagram {SOCIAL_LINKS.instagramHandle}
+              </a>
             </div>
           </div>
         </div>

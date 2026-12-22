@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
+import { SOCIAL_LINKS } from '@/data/catalog';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -60,6 +61,30 @@ export default function SiteHeader() {
             </span>
             <a href="tel:+15055144702" className="utility-bar__phone">
               (505) 514-4702
+            </a>
+            <span className="utility-bar__sep" aria-hidden="true">
+              |
+            </span>
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="utility-bar__social"
+              aria-label="Instagram @tsosie977"
+            >
+              IG {SOCIAL_LINKS.instagramHandle}
+            </a>
+            <span className="utility-bar__sep" aria-hidden="true">
+              |
+            </span>
+            <a
+              href={SOCIAL_LINKS.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="utility-bar__social"
+              aria-label="Facebook Page"
+            >
+              Facebook
             </a>
           </div>
         </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
-import { ARTIST_RESUME } from '@/data/catalog';
+import { ARTIST_RESUME, SOCIAL_LINKS } from '@/data/catalog';
 
 export const metadata: Metadata = {
   title: 'About the Artist | 2026 Resume & Studio',
@@ -213,6 +213,24 @@ export default function AboutPage() {
               <a href="tel:15055144702" className="resume-contact-pill">
                 <span>Phone</span>
                 <strong>(505) 514-4702</strong>
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resume-contact-pill"
+              >
+                <span>Facebook</span>
+                <strong>{SOCIAL_LINKS.facebookLabel}</strong>
+              </a>
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="resume-contact-pill"
+              >
+                <span>Instagram</span>
+                <strong>{SOCIAL_LINKS.instagramHandle}</strong>
               </a>
             </div>
           </div>

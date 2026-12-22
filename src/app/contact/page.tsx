@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
 import { ContactStudioForm } from '@/components/Forms';
+import ContactChannelsCards from '@/components/ContactChannelsCards';
 import { EmailListButton } from '@/components/HomeClientSections';
 
 export const metadata: Metadata = {
@@ -35,32 +36,7 @@ export default function ContactPage() {
             <h2 className="section-title">Connect Directly</h2>
             <p className="contact-info__lead">April answers every collector, gallery, and commission message personally.</p>
 
-            <div className="contact-cards">
-              <a href="mailto:apriltsosie@hotmail.com" className="contact-card">
-                <span className="contact-card__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                  </svg>
-                </span>
-                <div>
-                  <span className="contact-card__label">Direct Email Link</span>
-                  <strong className="contact-card__value">apriltsosie@hotmail.com</strong>
-                </div>
-              </a>
-
-              <a href="tel:+15055144702" className="contact-card">
-                <span className="contact-card__icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                </span>
-                <div>
-                  <span className="contact-card__label">Studio Phone</span>
-                  <strong className="contact-card__value">(505) 514-4702</strong>
-                </div>
-              </a>
-            </div>
+            <ContactChannelsCards />
 
             <div className="collector-inline-box">
               <h3>Add to Email List</h3>

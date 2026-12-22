@@ -393,6 +393,13 @@ export const EXHIBITIONS: ExhibitionItem[] = [
   }
 ];
 
+export const SOCIAL_LINKS = {
+  facebook: 'https://www.facebook.com/profile.php?id=100064814373505',
+  facebookLabel: 'April Kristine Nona Tsosie',
+  instagram: 'https://www.instagram.com/tsosie977/',
+  instagramHandle: '@tsosie977'
+} as const;
+
 export const ARTIST_RESUME = {
   name: 'April Kristine Nona Tsosie',
   address: '11-14 35th Avenue, #703, Astoria, NY 11106',
