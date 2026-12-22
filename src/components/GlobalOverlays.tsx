@@ -113,6 +113,11 @@ export default function GlobalOverlays() {
                 </Link>
               </li>
               <li>
+                <Link href="/voice-from-the-artist" onClick={closeAllOverlays}>
+                  Voice from the Artist
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" onClick={closeAllOverlays}>
                   About the Artist
                 </Link>

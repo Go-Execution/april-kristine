@@ -1,12 +1,31 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
+import { ARTIST_RESUME } from '@/data/catalog';
 
 export const metadata: Metadata = {
-  title: 'About the Artist',
+  title: 'About the Artist | 2026 Resume & Studio',
   description:
-    'Read the 2026 Artist Statement and biography of Diné (Navajo) painter and ceramic sculptor April Kristine Nona Tsosie.'
+    'Read the 2026 Artist Statement, full art resume (2000–2026), and live painting highlights at the Denver Art Museum by Diné (Navajo) painter and ceramic sculptor April Kristine Nona Tsosie.'
 };
+
+const DAM_PHOTOS = [
+  {
+    src: '/assets/about/april-dam-wide.jpg',
+    alt: 'April Kristine Nona Tsosie painting live beside sculptural installations at the Denver Art Museum',
+    caption: 'Live painting in the gallery at the Denver Art Museum (The DAM), Denver, CO.'
+  },
+  {
+    src: '/assets/about/april-dam-easel.jpg',
+    alt: 'April Tsosie working at the easel during a public residency session at the Denver Art Museum',
+    caption: 'Developing layered brushwork and Diné woven motifs during public museum hours.'
+  },
+  {
+    src: '/assets/about/april-dam-painting.jpg',
+    alt: 'April Tsosie painting detail on canvas during Denver Art Museum live studio demonstration',
+    caption: 'Studio dialogue and live canvas work — Denver Art Museum, Native Arts program.'
+  }
+];
 
 export default function AboutPage() {
   return (
@@ -26,7 +45,8 @@ export default function AboutPage() {
       </section>
 
       <section className="section section--linen watermark-linen">
-        <div className="container about-grid">
+        <div className="container">
+          <div className="about-grid">
           <div className="about-media reveal">
             <div className="about-frame about-frame--portrait">
               <img
@@ -85,12 +105,40 @@ export default function AboutPage() {
               <Link href="/shop" className="btn btn--turquoise">
                 Explore Original Paintings
               </Link>
-              <Link href="/commissions" className="btn btn--maroon">
-                Commission a Work
+              <Link href="/voice-from-the-artist" className="btn btn--maroon">
+                Voice from the Artist
               </Link>
               <Link href="/contact" className="btn btn--outline-dark">
                 Contact Studio
               </Link>
+            </div>
+          </div>
+          </div>
+
+          <div className="about-live-gallery about-live-gallery--light reveal">
+            <div className="about-live-gallery__head">
+              <div>
+                <span className="eyebrow">Museum Studio &middot; Live Painting</span>
+                <h2 className="section-title" style={{ fontSize: '1.85rem', marginTop: '0.25rem' }}>
+                  Painting Live at the Denver Art Museum
+                </h2>
+              </div>
+              <Link href="/voice-from-the-artist" className="text-action">
+                Read Series Synopsis &rarr;
+              </Link>
+            </div>
+
+            <div className="about-live-grid">
+              {DAM_PHOTOS.map((photo) => (
+                <figure
+                  key={photo.src}
+                  className="about-live-card"
+                  style={{ background: 'var(--paper)', borderColor: 'var(--ink-border)' }}
+                >
+                  <img src={photo.src} alt={photo.alt} width={900} height={675} loading="lazy" />
+                  <figcaption style={{ color: 'var(--ink-muted)' }}>{photo.caption}</figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </div>
@@ -135,6 +183,69 @@ export default function AboutPage() {
                 <h3>New Mexico &amp; New York</h3>
                 <p>Bridging Southwest canyon lands, Navajo weaving heritage, and New York’s river horizons.</p>
               </div>
+            </div>
+          </div>
+
+          <div className="section-header section-header--split reveal" style={{ marginTop: '4rem' }}>
+            <div>
+              <span className="eyebrow eyebrow--turquoise">2026 Art Resume &middot; {ARTIST_RESUME.location}</span>
+              <h2 className="section-title section-title--light">Curriculum Vitae (2000&ndash;2026)</h2>
+            </div>
+            <div className="section-header__aside">
+              <p>
+                Education, museum fellowships, selected solo and group exhibitions across New York, Denver, Chicago,
+                and Santa Fe.
+              </p>
+            </div>
+          </div>
+
+          <div className="resume-grid reveal">
+            <div className="resume-block">
+              <h3 className="resume-block__title">Education</h3>
+              <ul className="resume-list">
+                {ARTIST_RESUME.education.map((item) => (
+                  <li key={item.school}>
+                    <strong>{item.school}</strong>
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="resume-block">
+              <h3 className="resume-block__title">Honors, Grants &amp; Press</h3>
+              <ul className="resume-list">
+                {ARTIST_RESUME.honors.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="resume-block resume-block--full">
+              <h3 className="resume-block__title">Professional Experience</h3>
+              <ul className="resume-list">
+                {ARTIST_RESUME.experience.map((item) => (
+                  <li key={item.role}>
+                    <strong>{item.role}</strong>
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="resume-block resume-block--full">
+              <h3 className="resume-block__title">Selected Exhibitions (2000&ndash;2026)</h3>
+              <ul className="resume-list">
+                {ARTIST_RESUME.exhibitions.map((item) => (
+                  <li key={item.title}>
+                    <strong>{item.title}</strong>
+                    <span>{item.detail}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

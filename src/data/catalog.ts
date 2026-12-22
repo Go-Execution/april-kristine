@@ -48,27 +48,27 @@ export interface ExhibitionItem {
 export const CATEGORIES: CategoryInfo[] = [
   {
     slug: 'manhattan',
-    name: 'Manhattan Series',
-    shortName: 'Manhattan Series',
-    tagline: 'City, River & Shared Lenape Terrain',
+    name: 'Manhatta Series',
+    shortName: 'Manhatta Series',
+    tagline: 'Manhatta Meets Manhattan · Past & Present',
     description:
-      'Paintings born from April’s daily walks along the rivers of New York — weaving urban skylines, water reflections, and traditional Navajo cross motifs across shared ancestral ground.'
+      'Manhatta is the original name of Manhattan, given by the Lenape Tribe of North America. This series envelopes the space and time of the original inhabitants of this land and what it looks like now — cohesion of historical past and present.'
   },
   {
     slug: 'canyon-water',
-    name: 'Canyon & Water Series',
-    shortName: 'Canyon & Water',
-    tagline: 'Red Rock Geology & Living Waters',
+    name: 'Canyon Series',
+    shortName: 'Canyon Series',
+    tagline: 'The Power of Water & Diné Creation Stories',
     description:
-      'Bold Southwestern canyon walls, flowing rivers, and vibrant mineral skies celebrating the enduring topography of the American Southwest and the artist’s New Mexico roots.'
+      'Developed around the power of water and its place in Diné creation stories — spanning life-giving serenity and peace to fierce waters that carve canyons and mirror the matrix of our modern urban terrain.'
   },
   {
     slug: 'navajo-tapestry',
-    name: 'Navajo Tapestry & Spirit',
-    shortName: 'Tapestry & Spirit',
-    tagline: 'Woven Geometry & Dimensional Transcendence',
+    name: 'Diné / Navajo Tapestry',
+    shortName: 'Navajo Tapestry',
+    tagline: 'Woven Geometry & Transcendence of Soul',
     description:
-      'Meditative compositions incorporating traditional Diné rug designs, sacred cross motifs, and ethereal spirit forms connecting parallel realms of heritage and modern life.'
+      'Centered on transcendence and the free movement of spiritual elements as shape and color — rising freely above distinctive Navajo rug boundaries to honor evolution of the soul.'
   }
 ];
 
@@ -361,37 +361,72 @@ export const EXHIBITIONS: ExhibitionItem[] = [
   {
     id: 'ex-1',
     statusType: 'live',
-    statusBadge: '2026 Showcase',
-    dates: 'Current Series',
-    title: 'Woven Realities: Manhattan Rivers & New Mexico Horizons',
-    location: 'New York & New Mexico Studio Collections',
-    note: 'Featuring the 2025–2026 Manhattan Series, Canyon & Water Series, and 40" × 30" Grey Tapestry works.',
-    ctaLabel: 'View Works in Shop',
+    statusBadge: 'Now On View · 2026',
+    dates: 'Nov 2026 – Present',
+    title: 'Grinnell Gallery — Pop Up Exhibition',
+    location: 'New York, NY',
+    note: 'Current pop-up showcase featuring new acrylic canvases bridging Diné weaving geometry and New York river landscapes.',
+    ctaLabel: 'View Available Works',
     ctaAction: 'shop'
   },
   {
     id: 'ex-2',
-    statusType: 'upcoming',
-    statusBadge: 'Upcoming',
-    dates: 'Spring 2026',
-    title: 'Generations of Light: Contemporary Native Abstraction',
-    location: 'Santa Fe & Gallup Regional Showcase · New Mexico',
-    note: 'Join the collector email list for opening reception dates and early preview links.',
-    ctaLabel: 'Get Opening Invite',
-    ctaAction: 'email'
+    statusType: 'live',
+    statusBadge: 'Ongoing · Taos NM',
+    dates: '2020 – Present',
+    title: 'Michael Gorman Gallery — Ongoing Representation',
+    location: 'Taos, New Mexico',
+    note: 'Five original acrylic paintings currently on exhibit.',
+    ctaLabel: 'Inquire for Viewing',
+    ctaAction: 'contact'
   },
   {
     id: 'ex-3',
     statusType: 'archive',
-    statusBadge: 'Selected Archive',
-    dates: 'Past Group Shows',
-    title: 'Code Talker Descendants & Contemporary Indigenous Exhibitions',
-    location: 'Michael Gorman Gallery (Taos) · Denver Art Museum Projects · NoMAA Gallery (NYC)',
-    note: 'Two decades of painting rooted in Diné culture, land, and transcendence.',
-    ctaLabel: 'Curatorial Inquiry →',
-    ctaAction: 'contact'
+    statusBadge: '2026 Showcase',
+    dates: 'Jun 5 – Sep 2, 2026',
+    title: 'NoMAA (Northern Manhattan Arts Alliance): America, the Beautiful?',
+    location: 'Northern Manhattan, New York',
+    note: 'Preceded by Women In the Heights: Shade (Feb 25 – Apr 24, 2026) and Harlem Fine Arts Show (Feb 2026).',
+    ctaLabel: 'Join Email List',
+    ctaAction: 'email'
   }
 ];
+
+export const ARTIST_RESUME = {
+  location: 'Astoria, NY · Originally New Mexico',
+  education: [
+    { school: 'School of the Art Institute of Chicago (SAIC)', detail: 'Fine Art Degree, Chicago, Illinois · 2007' },
+    { school: 'Institute of American Indian Art (IAIA)', detail: 'Santa Fe, New Mexico · 2003–2005 (transferred to SAIC)' },
+    { school: 'University of New Mexico (UNM)', detail: 'Bachelor’s Degree in Psychology, Magna Cum Laude · 2000' }
+  ],
+  experience: [
+    { role: 'The DAM (Denver Art Museum)', detail: 'Featured artist demonstrating live painting, Denver, CO · 2013' },
+    { role: 'The Art Garage', detail: 'Art teacher for youth workshops in-house & Denver Public Schools, Denver, CO · 2012–2014' },
+    { role: 'The Dalai Lama Multi-Media Sculpture', detail: 'Lead artist in collaboration of a multi-media sculpture backdrop for the Dalai Lama stage at the University of Chicago · 2011' },
+    { role: 'University of Illinois Chicago (UIC)', detail: 'Invited artist panelist discussing Native American Art, Chicago, IL · 2010' },
+    { role: 'American Indian Center of Chicago', detail: 'Facilitated workshops in painting, ceramics, and drawing, Chicago, IL · 2008–2011' }
+  ],
+  exhibitions: [
+    { title: 'Grinnell Gallery', detail: 'Pop Up Exhibition · November 2026 – Present' },
+    { title: 'NoMAA: Northern Manhattan Arts Alliance', detail: 'Women In the Heights: Shade (Feb 25 – Apr 24, 2026) & America, the Beautiful? (Jun 5 – Sep 2, 2026)' },
+    { title: 'Harlem Fine Arts Show', detail: 'February 2026' },
+    { title: 'Michael Gorman Gallery, Taos, NM', detail: 'Five acrylic paintings currently on exhibit · 2020 – Present' },
+    { title: 'The DAM (Denver Art Museum) & Biennial of the Americas', detail: 'Five-panel collaborative assemblage with lead artist Francisco Alvarado & four metro Denver artists · 2013' },
+    { title: 'Heard Museum Guild, Phoenix, AZ', detail: 'Oil and acrylic painting juried art show · 2002, 2003, 2004, 2011' },
+    { title: 'Trickster Gallery, Schaumburg, IL', detail: 'Paintings, ceramic sculptures, and photography · 2009–2011' },
+    { title: 'Santa Fe Indian Market, Santa Fe, NM', detail: 'Oil and acrylic paintings in juried art show · 2002, 2003, 2004, 2006' },
+    { title: 'School of the Art Institute of Chicago (G2 Gallery)', detail: 'Paintings displayed · 2006' },
+    { title: 'Institute of American Indian Art Gallery, Santa Fe, NM', detail: 'Ceramic sculptures and paintings · 2003, 2004' },
+    { title: 'University of New Mexico, Albuquerque, NM', detail: 'Solo art exhibit · 2000' }
+  ],
+  honors: [
+    { title: 'The Chicago Sun-Times', detail: 'Interviewed as lead artist for the Dalai Lama sculpture project, Chicago, IL · 2011' },
+    { title: 'Native News Network', detail: 'Interviewed as lead artist for the Dalai Lama sculpture project, Chicago, IL · 2011' },
+    { title: 'School of the Art Institute of Chicago', detail: 'Recipient of the Odyssey Grant · 2006' },
+    { title: 'Santa Fe Trend Magazine', detail: 'Featured artist in prestigious Southwest art magazine, Santa Fe, NM · 2006' }
+  ]
+};
 
 export function formatUSD(amount: number | null | undefined): string {
   if (amount === null || amount === undefined) return 'Price on Request';

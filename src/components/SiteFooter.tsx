@@ -38,13 +38,16 @@ export default function SiteFooter() {
               <Link href="/shop">Shop All Originals</Link>
             </li>
             <li>
-              <Link href="/category?cat=manhattan">Manhattan Series</Link>
+              <Link href="/category?cat=manhattan">Manhatta Series</Link>
             </li>
             <li>
-              <Link href="/category?cat=canyon-water">Canyon &amp; Water Series</Link>
+              <Link href="/category?cat=canyon-water">Canyon Series</Link>
             </li>
             <li>
-              <Link href="/category?cat=navajo-tapestry">Navajo Tapestry &amp; Spirit</Link>
+              <Link href="/category?cat=navajo-tapestry">Din&eacute; / Navajo Tapestry</Link>
+            </li>
+            <li>
+              <Link href="/voice-from-the-artist">Voice from the Artist</Link>
             </li>
             <li>
               <Link href="/commissions">Commissions</Link>

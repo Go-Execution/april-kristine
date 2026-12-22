@@ -435,9 +435,61 @@ export default async function HomePage() {
               <Link href="/shop" className="btn btn--turquoise">
                 Explore Available Works
               </Link>
-              <Link href="/about" className="btn btn--outline-light">
-                Full About &amp; Statement &rarr;
+              <Link href="/voice-from-the-artist" className="btn btn--maroon">
+                Voice from the Artist
               </Link>
+              <Link href="/about" className="btn btn--outline-light">
+                Full About &amp; Resume &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="container">
+          <div className="about-live-gallery reveal">
+            <div className="about-live-gallery__head">
+              <div>
+                <span className="eyebrow eyebrow--turquoise">In the Museum Studio</span>
+                <h3 className="section-title section-title--light" style={{ fontSize: '1.7rem', marginTop: '0.3rem' }}>
+                  Live Painting at the Denver Art Museum
+                </h3>
+              </div>
+              <Link href="/about" className="text-action">
+                See Full 2026 Resume &amp; Bio &rarr;
+              </Link>
+            </div>
+
+            <div className="about-live-grid">
+              <figure className="about-live-card">
+                <img
+                  src="/assets/about/april-dam-wide.jpg"
+                  alt="April Kristine Nona Tsosie painting live at the Denver Art Museum"
+                  width={900}
+                  height={675}
+                  loading="lazy"
+                />
+                <figcaption>Live painting session at the Denver Art Museum (The DAM).</figcaption>
+              </figure>
+              <figure className="about-live-card">
+                <img
+                  src="/assets/about/april-dam-easel.jpg"
+                  alt="April Tsosie working at her easel at the Denver Art Museum"
+                  width={900}
+                  height={675}
+                  loading="lazy"
+                />
+                <figcaption>Building layers of color and Din&eacute; geometry on the easel.</figcaption>
+              </figure>
+              <figure className="about-live-card">
+                <img
+                  src="/assets/about/april-dam-painting.jpg"
+                  alt="April Tsosie in studio dialogue while painting at the Denver Art Museum"
+                  width={900}
+                  height={675}
+                  loading="lazy"
+                />
+                <figcaption>Canvas in progress during public gallery hours at The DAM.</figcaption>
+              </figure>
             </div>
           </div>
         </div>

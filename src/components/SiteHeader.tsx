@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/shop', label: 'Shop', alsoActivePrefix: '/product' },
   { href: '/category?cat=manhattan', label: 'Categories', matchPrefix: '/category' },
+  { href: '/voice-from-the-artist', label: 'Artist Voice' },
   { href: '/commissions', label: 'Commissions' },
   { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
