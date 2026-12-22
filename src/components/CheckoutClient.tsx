@@ -29,7 +29,9 @@ export default function CheckoutClient() {
 
   const subtotal = cart.reduce((sum, i) => sum + i.price, 0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (
       !name.trim() ||
@@ -45,7 +47,9 @@ export default function CheckoutClient() {
       return;
     }
 
-    const order = placeOrder({
+    setError(null);
+    setSubmitting(true);
+    const result = await placeOrder({
       collectorName: name.trim(),
       collectorEmail: email.trim(),
       collectorPhone: phone.trim(),
@@ -54,8 +58,18 @@ export default function CheckoutClient() {
       paymentMethod,
       note: note.trim()
     });
+    setSubmitting(false);
 
-    router.push(`/thank-you?order=${encodeURIComponent(order.orderId)}`);
+    if (!result.ok) {
+      setError(result.error);
+      showToast(result.error);
+      return;
+    }
+
+    const tokenParam = result.order.receiptToken
+      ? `&token=${encodeURIComponent(result.order.receiptToken)}`
+      : '';
+    router.push(`/thank-you?order=${encodeURIComponent(result.order.orderId)}${tokenParam}`);
   };
 
   return (
@@ -282,8 +296,8 @@ export default function CheckoutClient() {
                 <span>{formatUSD(subtotal)}</span>
               </div>
 
-              <button type="submit" className="btn btn--turquoise btn--full">
-                Complete Acquisition ({formatUSD(subtotal)})
+              <button type="submit" className="btn btn--turquoise btn--full" disabled={submitting}>
+                {submitting ? 'Reserving 1/1 Work...' : `Complete Acquisition (${formatUSD(subtotal)})`}
               </button>
               <Link href="/cart" className="btn btn--outline-light btn--full" style={{ marginTop: '0.65rem' }}>
                 &larr; Edit Cart

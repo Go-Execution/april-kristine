@@ -34,7 +34,9 @@ export default function GlobalOverlays() {
     setInterests((prev) => (prev.includes(val) ? prev.filter((x) => x !== val) : [...prev, val]));
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const name = subName.trim();
     const email = subEmail.trim();
@@ -42,7 +44,13 @@ export default function GlobalOverlays() {
       setEmailFeedback('Please provide your name and a valid email address.');
       return;
     }
-    saveSubscriber(name, email, interests);
+    setSubmitting(true);
+    const res = await saveSubscriber(name, email, interests, 'email_list_drawer');
+    setSubmitting(false);
+    if (!res.ok) {
+      setEmailFeedback(res.error || 'Could not add to email list. Please try again.');
+      return;
+    }
     setEmailFeedback(
       `Welcome to the Collector’s Circle, ${name}. ${email} has been added to April’s email list.`
     );
@@ -297,8 +305,8 @@ export default function GlobalOverlays() {
                   </label>
                 ))}
               </fieldset>
-              <button type="submit" className="btn btn--turquoise btn--full">
-                Add Me to the Email List
+              <button type="submit" className="btn btn--turquoise btn--full" disabled={submitting}>
+                {submitting ? 'Adding...' : 'Add Me to the Email List'}
               </button>
               <p className="email-privacy">No spam — only curated studio &amp; exhibition announcements.</p>
               {emailFeedback && (

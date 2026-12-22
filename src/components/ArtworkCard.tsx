@@ -9,6 +9,8 @@ export default function ArtworkCard({ work }: { work: Artwork }) {
   const { isInCart, addToCart } = useStore();
   const inBag = isInCart(work.id);
   const hasPrice = work.price !== null;
+  const status = work.status || 'available';
+  const isAvailable = status === 'available';
   const mailSub = encodeURIComponent(`Price Inquiry: ${work.title}`);
   const productHref = `/product?id=${encodeURIComponent(work.id)}`;
 
@@ -25,7 +27,9 @@ export default function ArtworkCard({ work }: { work: Artwork }) {
           />
         </Link>
         <div className="artwork-card__tags">
-          <span className="tag-pill tag-pill--original">1 / 1 Original</span>
+          <span className="tag-pill tag-pill--original">
+            {status === 'sold' ? 'Sold (Collected)' : status === 'reserved' ? 'Reserved' : '1 / 1 Original'}
+          </span>
           <Link
             href={`/category?cat=${encodeURIComponent(work.category)}`}
             className="tag-pill tag-pill--category tag-pill--link"
@@ -52,14 +56,18 @@ export default function ArtworkCard({ work }: { work: Artwork }) {
             ) : (
               <span style={{ fontSize: '1.15rem' }}>Price on Request</span>
             )}
-            <small>Non-Duplicated</small>
+            <small>{isAvailable ? 'Non-Duplicated' : status === 'sold' ? 'Private Collection' : 'Held on Invoice'}</small>
           </div>
           <div className="artwork-card__actions">
-            {hasPrice ? (
+            {!isAvailable ? (
+              <button type="button" className="artwork-card__btn is-unavailable" disabled>
+                {status === 'sold' ? 'Sold' : 'Reserved'}
+              </button>
+            ) : hasPrice ? (
               <button
                 type="button"
                 className={`artwork-card__btn ${inBag ? 'in-bag' : ''}`}
-                onClick={() => addToCart(work.id)}
+                onClick={() => addToCart(work.id, { workOverride: work })}
               >
                 {inBag ? 'In Bag ✓' : 'Add to Cart'}
               </button>

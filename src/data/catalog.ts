@@ -18,6 +18,7 @@ export interface Artwork {
   year: string;
   price: number | null;
   featured: boolean;
+  status?: 'available' | 'reserved' | 'sold';
   image: string;
   story: string;
 }

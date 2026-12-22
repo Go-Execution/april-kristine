@@ -86,6 +86,9 @@ export default function SiteFooter() {
                 View Collector Bag
               </button>
             </li>
+            <li>
+              <Link href="/admin">Studio Admin</Link>
+            </li>
           </ul>
         </div>
       </div>

@@ -4,39 +4,64 @@ import React, { useState } from 'react';
 import { useStore } from '@/context/StoreContext';
 
 export function ContactStudioForm({ initialType = 'Original Artwork Purchase' }: { initialType?: string }) {
-  const { showToast, saveSubscriber } = useStore();
+  const { showToast } = useStore();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [type, setType] = useState(initialType);
   const [message, setMessage] = useState('');
   const [subscribe, setSubscribe] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ error?: boolean; mailHref?: string; text: string } | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !email.includes('@') || !message.trim()) {
       setFeedback({ error: true, text: 'Please fill in your name, a valid email address, and your message.' });
       return;
     }
-    if (subscribe) {
-      saveSubscriber(name.trim(), email.trim(), [type]);
+
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          inquiryType: type,
+          message: message.trim(),
+          subscribe
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback({ error: true, text: data.error || 'Could not send inquiry.' });
+        return;
+      }
+
+      const mailHref = `mailto:apriltsosie@hotmail.com?subject=${encodeURIComponent(
+        `${type} from ${name.trim()}`
+      )}&body=${encodeURIComponent(`${message.trim()}\n\nReply to: ${email.trim()}${phone ? ` | ${phone}` : ''}`)}`;
+
+      setFeedback({
+        error: false,
+        mailHref,
+        text: `Thank you, ${name.trim()}. Your ${type} has been saved for April${
+          subscribe ? ' and you were added to the Collector Email List' : ''
+        }.`
+      });
+      setName('');
+      setEmail('');
+      setPhone('');
+      setMessage('');
+      showToast('Studio inquiry saved — thank you!');
+    } catch {
+      setFeedback({ error: true, text: 'Network error sending inquiry. Please try again.' });
+    } finally {
+      setSubmitting(false);
     }
-    const mailHref = `mailto:apriltsosie@hotmail.com?subject=${encodeURIComponent(
-      `${type} from ${name.trim()}`
-    )}&body=${encodeURIComponent(`${message.trim()}\n\nReply to: ${email.trim()}${phone ? ` | ${phone}` : ''}`)}`;
-    setFeedback({
-      error: false,
-      mailHref,
-      text: `Thank you, ${name.trim()}. Your ${type} has been prepared${
-        subscribe ? ' and you were added to the Collector Email List' : ''
-      }.`
-    });
-    setName('');
-    setEmail('');
-    setPhone('');
-    setMessage('');
-    showToast('Studio inquiry prepared — thank you!');
   };
 
   return (
@@ -114,8 +139,8 @@ export function ContactStudioForm({ initialType = 'Original Artwork Purchase' }:
       </label>
 
       <div className="studio-form__footer">
-        <button type="submit" className="btn btn--turquoise btn--full">
-          Send Inquiry to April
+        <button type="submit" className="btn btn--turquoise btn--full" disabled={submitting}>
+          {submitting ? 'Sending...' : 'Send Inquiry to April'}
         </button>
         <p className="form-helper">
           Or open your mail app directly:{' '}
@@ -130,7 +155,7 @@ export function ContactStudioForm({ initialType = 'Original Artwork Purchase' }:
           {feedback.text}{' '}
           {feedback.mailHref && (
             <a href={feedback.mailHref} style={{ color: 'var(--maroon)', textDecoration: 'underline', fontWeight: 700 }}>
-              Open in Email App &rarr;
+              Open copy in Email App &rarr;
             </a>
           )}
         </div>

@@ -3133,3 +3133,152 @@ button {
     width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   STUDIO ADMIN DASHBOARD (/admin & /admin/login)
+   ========================================================================== */
+.admin-shell {
+  min-height: 75vh;
+  background: var(--linen);
+  padding-block: 3rem 5rem;
+}
+
+.admin-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--ink-border);
+}
+
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+}
+
+.admin-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-stat-card {
+  background: var(--obsidian);
+  color: var(--text-light);
+  padding: 1.25rem 1.4rem;
+  border-left: 3px solid var(--turquoise);
+}
+
+.admin-stat-card span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--turquoise-bright);
+  margin-bottom: 0.35rem;
+}
+
+.admin-stat-card strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.admin-table-wrap {
+  background: var(--paper);
+  border: 1px solid var(--ink-border);
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--ink-border);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  background: var(--obsidian);
+  color: var(--turquoise-bright);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-thumb {
+  width: 56px;
+  height: 68px;
+  object-fit: cover;
+  border: 1px solid var(--ink-border);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+}
+
+.status-badge--available {
+  background: rgba(26, 124, 122, 0.15);
+  color: var(--turquoise-deep);
+}
+
+.status-badge--reserved {
+  background: rgba(196, 138, 22, 0.16);
+  color: #8b5a00;
+}
+
+.status-badge--sold {
+  background: rgba(126, 28, 38, 0.15);
+  color: var(--maroon);
+}
+
+.artwork-card__btn.is-unavailable {
+  background: #6c655f;
+  border-color: #6c655f;
+  color: #f4efe8;
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+@media (max-width: 1080px) {
+  .admin-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-stats-row {
+    grid-template-columns: 1fr;
+  }
+}

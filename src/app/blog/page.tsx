@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import React from 'react';
 import Link from 'next/link';
-import { EXHIBITIONS, JOURNAL_POSTS } from '@/data/catalog';
+import { fetchContentFromSupabase } from '@/lib/catalog-server';
 import { EmailListButton } from '@/components/HomeClientSections';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Blog & Exhibitions',
@@ -10,7 +12,8 @@ export const metadata: Metadata = {
     'Current exhibitions, upcoming showcases, and Studio Journal essays by Diné (Navajo) artist April Kristine Nona Tsosie.'
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const { exhibitions, journalPosts } = await fetchContentFromSupabase();
   return (
     <>
       <section className="page-banner watermark-obsidian">
@@ -42,7 +45,7 @@ export default function BlogPage() {
           </div>
 
           <div className="exhibition-board reveal">
-            {EXHIBITIONS.map((ex) => (
+            {exhibitions.map((ex) => (
               <article
                 key={ex.id}
                 className={`exhibition-row ${ex.statusType === 'live' ? 'exhibition-row--current' : ''}`}
@@ -91,7 +94,7 @@ export default function BlogPage() {
               <span className="subsection-note">Full essays from April Kristine Nona Tsosie</span>
             </div>
             <div style={{ display: 'grid', gap: '2rem' }}>
-              {JOURNAL_POSTS.map((post) => (
+              {journalPosts.map((post) => (
                 <article
                   key={post.id}
                   className="studio-form reveal"

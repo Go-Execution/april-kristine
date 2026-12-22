@@ -3,24 +3,26 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ARTWORKS, formatUSD, getWorkById } from '@/data/catalog';
+import { formatUSD } from '@/data/catalog';
 import { useStore } from '@/context/StoreContext';
 import ArtworkCard from '@/components/ArtworkCard';
 
 export default function ProductClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const work = getWorkById(searchParams.get('id'));
-  const { isInCart, addToCart } = useStore();
+  const { artworks, isInCart, addToCart } = useStore();
+  const work = artworks.find((w) => w.id === searchParams.get('id')) || artworks[0];
 
   const added = isInCart(work.id);
   const hasPrice = work.price !== null;
+  const status = work.status || 'available';
+  const isAvailable = status === 'available';
   const priceLabel = hasPrice ? formatUSD(work.price) : 'Price on Request';
   const mailSub = encodeURIComponent(`Original Painting Inquiry: ${work.title}`);
   const mailBody = encodeURIComponent(
     `Hello April,\n\nI am interested in "${work.title}" (${work.dimensions}, ${work.medium}, ${priceLabel}).\n\nPlease share availability and shipping details.`
   );
-  const related = ARTWORKS.filter((w) => w.category === work.category && w.id !== work.id).slice(0, 3);
+  const related = artworks.filter((w) => w.category === work.category && w.id !== work.id).slice(0, 3);
 
   return (
     <section className="section section--linen watermark-linen">
@@ -48,7 +50,7 @@ export default function ProductClient() {
             <img src={work.image} alt={`${work.title} — ${work.medium}`} />
             <div className="pdp-zoom-note">
               <span>{work.categoryLabel}</span>
-              <span>1 / 1 Original Canvas</span>
+              <span>{status === 'sold' ? 'Sold (Collected)' : status === 'reserved' ? 'Reserved' : '1 / 1 Original Canvas'}</span>
             </div>
           </div>
 
@@ -63,7 +65,13 @@ export default function ProductClient() {
             <h1 className="pdp-info__title">{work.title}</h1>
             <div className="pdp-info__price">
               {priceLabel}
-              <small>Strictly 1 of 1 &middot; Non-Duplicated</small>
+              <small>
+                {status === 'sold'
+                  ? 'Sold · Private Collection'
+                  : status === 'reserved'
+                  ? 'Reserved on Studio Invoice'
+                  : 'Strictly 1 of 1 · Non-Duplicated'}
+              </small>
             </div>
             <p className="pdp-info__story">{work.story}</p>
 
@@ -81,15 +89,26 @@ export default function ProductClient() {
                 <strong>{work.year}</strong>
               </div>
               <div>
-                <span>Edition</span>
-                <strong>1 of 1 Original (No Prints)</strong>
+                <span>Availability</span>
+                <strong style={{ textTransform: 'capitalize' }}>{status} (1 of 1)</strong>
               </div>
             </div>
 
             <div className="pdp-actions">
-              {hasPrice ? (
+              {!isAvailable ? (
+                <a
+                  href={`mailto:apriltsosie@hotmail.com?subject=${encodeURIComponent(`Commission Inquiry Inspired by: ${work.title}`)}`}
+                  className="btn btn--maroon btn--full"
+                >
+                  {status === 'sold' ? 'Sold — Request Similar Commission →' : 'Reserved — Inquire About Backup / Commission →'}
+                </a>
+              ) : hasPrice ? (
                 <>
-                  <button type="button" className="btn btn--turquoise btn--full" onClick={() => addToCart(work.id)}>
+                  <button
+                    type="button"
+                    className="btn btn--turquoise btn--full"
+                    onClick={() => addToCart(work.id, { workOverride: work })}
+                  >
                     {added ? 'In Collector Bag — Open Bag ✓' : 'Add Original to Cart'}
                   </button>
                   <div className="pdp-actions__row">
@@ -97,7 +116,7 @@ export default function ProductClient() {
                       type="button"
                       className="btn btn--maroon btn--full"
                       onClick={() => {
-                        addToCart(work.id, { openDrawer: false });
+                        addToCart(work.id, { openDrawer: false, workOverride: work });
                         router.push('/checkout');
                       }}
                     >

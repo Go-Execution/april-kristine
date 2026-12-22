@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { EXHIBITIONS, JOURNAL_POSTS, type JournalPost } from '@/data/catalog';
+import { type ExhibitionItem, type JournalPost } from '@/data/catalog';
 import { useStore } from '@/context/StoreContext';
 
 export function EmailListButton({ className, children }: { className: string; children: React.ReactNode }) {
@@ -14,14 +14,20 @@ export function EmailListButton({ className, children }: { className: string; ch
   );
 }
 
-export function HomeExhibitionsAndJournal() {
+export function HomeExhibitionsAndJournal({
+  exhibitions,
+  journalPosts
+}: {
+  exhibitions: ExhibitionItem[];
+  journalPosts: JournalPost[];
+}) {
   const { openEmailDrawer } = useStore();
   const [activePost, setActivePost] = useState<JournalPost | null>(null);
 
   return (
     <>
       <div className="exhibition-board reveal" aria-label="Exhibition Schedule">
-        {EXHIBITIONS.map((ex) => (
+        {exhibitions.map((ex) => (
           <article
             key={ex.id}
             className={`exhibition-row ${ex.statusType === 'live' ? 'exhibition-row--current' : ''}`}
@@ -72,7 +78,7 @@ export function HomeExhibitionsAndJournal() {
           <span className="subsection-note">2026 Artist Statement &amp; Studio Reflections</span>
         </div>
         <div className="journal-grid">
-          {JOURNAL_POSTS.map((post) => (
+          {journalPosts.map((post) => (
             <article key={post.id} className="journal-card reveal">
               <div className="journal-card__meta">
                 <span>{post.tag}</span>

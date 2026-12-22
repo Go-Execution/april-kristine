@@ -1,15 +1,47 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { formatUSD } from '@/data/catalog';
-import { useStore } from '@/context/StoreContext';
+import { useStore, type OrderRecord } from '@/context/StoreContext';
 
 export default function ThankYouClient() {
   const searchParams = useSearchParams();
-  const { getOrderById } = useStore();
-  const order = getOrderById(searchParams.get('order'));
+  const orderId = searchParams.get('order');
+  const token = searchParams.get('token');
+  const { fetchOrderReceipt, getOrderById } = useStore();
+
+  const [order, setOrder] = useState<OrderRecord | null>(() => getOrderById(orderId));
+  const [loading, setLoading] = useState(Boolean(orderId && token));
+
+  useEffect(() => {
+    let active = true;
+    if (orderId) {
+      fetchOrderReceipt(orderId, token).then((res) => {
+        if (!active) return;
+        if (res) setOrder(res);
+        setLoading(false);
+      });
+    } else {
+      setLoading(false);
+    }
+    return () => {
+      active = false;
+    };
+  }, [orderId, token, fetchOrderReceipt]);
+
+  if (loading && !order) {
+    return (
+      <section className="section section--linen watermark-linen">
+        <div className="container">
+          <div className="thank-you-card" style={{ textAlign: 'center' }}>
+            <p style={{ margin: 0, color: 'var(--ink-muted)' }}>Loading your verified acquisition receipt...</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   if (!order) {
     return (
@@ -57,9 +89,9 @@ export default function ThankYouClient() {
             Thank You, {order.collectorName}
           </h1>
           <p style={{ color: 'var(--ink-muted)', fontSize: '1rem', margin: 0 }}>
-            Your one-of-a-kind original work{order.items.length > 1 ? 's have' : ' has'} been reserved. April Kristine
-            Nona Tsosie’s studio will follow up at <strong>{order.collectorEmail}</strong> with your insured shipping
-            schedule and signed Certificate of Authenticity.
+            Your one-of-a-kind original work{order.items.length > 1 ? 's have' : ' has'} been reserved in the studio
+            registry. April Kristine Nona Tsosie’s studio will follow up at <strong>{order.collectorEmail}</strong>{' '}
+            with your insured shipping schedule and signed Certificate of Authenticity.
           </p>
 
           <div className="thank-you-meta">

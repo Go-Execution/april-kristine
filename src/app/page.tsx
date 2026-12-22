@@ -1,12 +1,18 @@
 import React from 'react';
 import Link from 'next/link';
-import { ARTWORKS, CATEGORIES } from '@/data/catalog';
+import { fetchCatalogFromSupabase, fetchContentFromSupabase } from '@/lib/catalog-server';
 import ArtworkCard from '@/components/ArtworkCard';
 import { EmailListButton, HomeExhibitionsAndJournal } from '@/components/HomeClientSections';
 import { ContactStudioForm } from '@/components/Forms';
 
-export default function HomePage() {
-  const featuredWorks = ARTWORKS.filter((w) => w.featured);
+export const dynamic = 'force-dynamic';
+
+export default async function HomePage() {
+  const [{ categories, artworks }, { exhibitions, journalPosts }] = await Promise.all([
+    fetchCatalogFromSupabase(),
+    fetchContentFromSupabase()
+  ]);
+  const featuredWorks = artworks.filter((w) => w.featured);
 
   return (
     <>
@@ -143,8 +149,8 @@ export default function HomePage() {
           </div>
 
           <div className="category-grid reveal">
-            {CATEGORIES.map((cat) => {
-              const works = ARTWORKS.filter((w) => w.category === cat.slug);
+            {categories.map((cat) => {
+              const works = artworks.filter((w) => w.category === cat.slug);
               const thumb = works[0]?.image || '/assets/artworks/at-the-water-in-manhattan.jpg';
               return (
                 <Link key={cat.slug} href={`/category?cat=${encodeURIComponent(cat.slug)}`} className="category-card">
@@ -358,7 +364,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <HomeExhibitionsAndJournal />
+          <HomeExhibitionsAndJournal exhibitions={exhibitions} journalPosts={journalPosts} />
         </div>
       </section>
 

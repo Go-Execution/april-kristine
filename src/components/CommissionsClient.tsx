@@ -20,25 +20,54 @@ export default function CommissionsClient() {
     setTimeout(() => notesRef.current?.focus(), 420);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !email.includes('@') || !notes.trim()) {
       setFeedback({ error: true, text: 'Please complete your name, valid email address, and project notes.' });
       return;
     }
-    const mailSub = encodeURIComponent(`Commission Inquiry (${tier}) — ${name.trim()}`);
-    const mailBody = encodeURIComponent(
-      `Hello April,\n\nMedium: ${medium}\nSize/Tier: ${tier}\n\nNotes:\n${notes.trim()}\n\nReply to: ${email.trim()}`
-    );
-    setFeedback({
-      error: false,
-      mailHref: `mailto:apriltsosie@hotmail.com?subject=${mailSub}&body=${mailBody}`,
-      text: `Thank you, ${name.trim()}! Your commission inquiry has been prepared.`
-    });
-    setName('');
-    setEmail('');
-    setNotes('');
-    showToast('Commission request prepared!');
+
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          inquiryType: 'Painting Commission Request',
+          mediumPreference: medium,
+          canvasTier: tier,
+          message: notes.trim(),
+          subscribe: false
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setFeedback({ error: true, text: data.error || 'Could not submit commission request.' });
+        return;
+      }
+
+      const mailSub = encodeURIComponent(`Commission Inquiry (${tier}) — ${name.trim()}`);
+      const mailBody = encodeURIComponent(
+        `Hello April,\n\nMedium: ${medium}\nSize/Tier: ${tier}\n\nNotes:\n${notes.trim()}\n\nReply to: ${email.trim()}`
+      );
+      setFeedback({
+        error: false,
+        mailHref: `mailto:apriltsosie@hotmail.com?subject=${mailSub}&body=${mailBody}`,
+        text: `Thank you, ${name.trim()}! Your commission inquiry has been saved to April’s studio.`
+      });
+      setName('');
+      setEmail('');
+      setNotes('');
+      showToast('Commission request saved!');
+    } catch {
+      setFeedback({ error: true, text: 'Network error submitting commission request.' });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -217,8 +246,8 @@ export default function CommissionsClient() {
               />
             </div>
 
-            <button type="submit" className="btn btn--turquoise btn--full">
-              Submit Commission Request
+            <button type="submit" className="btn btn--turquoise btn--full" disabled={submitting}>
+              {submitting ? 'Submitting...' : 'Submit Commission Request'}
             </button>
 
             {feedback && (

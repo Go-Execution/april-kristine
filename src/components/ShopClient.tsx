@@ -3,10 +3,12 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ARTWORKS, type CategorySlug } from '@/data/catalog';
+import { type CategorySlug } from '@/data/catalog';
+import { useStore } from '@/context/StoreContext';
 import ArtworkCard from '@/components/ArtworkCard';
 
 export default function ShopClient() {
+  const { artworks } = useStore();
   const searchParams = useSearchParams();
   const initialCat = searchParams.get('cat');
   const validInitial =
@@ -20,17 +22,17 @@ export default function ShopClient() {
 
   const counts = useMemo(
     () => ({
-      all: ARTWORKS.length,
-      manhattan: ARTWORKS.filter((w) => w.category === 'manhattan').length,
-      canyon: ARTWORKS.filter((w) => w.category === 'canyon-water').length,
-      tapestry: ARTWORKS.filter((w) => w.category === 'navajo-tapestry').length
+      all: artworks.length,
+      manhattan: artworks.filter((w) => w.category === 'manhattan').length,
+      canyon: artworks.filter((w) => w.category === 'canyon-water').length,
+      tapestry: artworks.filter((w) => w.category === 'navajo-tapestry').length
     }),
-    []
+    [artworks]
   );
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = ARTWORKS.filter((w) => {
+    const list = artworks.filter((w) => {
       const matchesCat = activeFilter === 'all' || w.category === activeFilter;
       const matchesQuery =
         !q ||
@@ -49,7 +51,7 @@ export default function ShopClient() {
       list.sort((a, b) => Number(b.year) - Number(a.year));
     }
     return list;
-  }, [activeFilter, search, sort]);
+  }, [artworks, activeFilter, search, sort]);
 
   return (
     <section className="section section--linen watermark-linen">

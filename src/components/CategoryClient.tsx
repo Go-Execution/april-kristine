@@ -3,14 +3,16 @@
 import React from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ARTWORKS, CATEGORIES, getCategoryBySlug } from '@/data/catalog';
+import { useStore } from '@/context/StoreContext';
 import ArtworkCard from '@/components/ArtworkCard';
 
 export default function CategoryClient() {
   const searchParams = useSearchParams();
-  const activeCat = getCategoryBySlug(searchParams.get('cat'));
-  const works = ARTWORKS.filter((w) => w.category === activeCat.slug);
-  const otherCats = CATEGORIES.filter((c) => c.slug !== activeCat.slug);
+  const { artworks, categories } = useStore();
+  const catParam = searchParams.get('cat');
+  const activeCat = categories.find((c) => c.slug === catParam) || categories[0];
+  const works = artworks.filter((w) => w.category === activeCat.slug);
+  const otherCats = categories.filter((c) => c.slug !== activeCat.slug);
 
   return (
     <>
@@ -31,8 +33,8 @@ export default function CategoryClient() {
         <div className="container">
           <div className="shop-toolbar">
             <div className="filter-bar" role="navigation" aria-label="Switch category">
-              {CATEGORIES.map((c) => {
-                const count = ARTWORKS.filter((w) => w.category === c.slug).length;
+              {categories.map((c) => {
+                const count = artworks.filter((w) => w.category === c.slug).length;
                 return (
                   <Link
                     key={c.slug}
@@ -61,7 +63,8 @@ export default function CategoryClient() {
             </h2>
             <div className="category-grid">
               {otherCats.map((c) => {
-                const catWorks = ARTWORKS.filter((w) => w.category === c.slug);
+                const catWorks = artworks.filter((w) => w.category === c.slug);
+                const thumb = catWorks[0]?.image || '/assets/artworks/at-the-water-in-manhattan.jpg';
                 return (
                   <Link
                     key={c.slug}
@@ -69,7 +72,7 @@ export default function CategoryClient() {
                     className="category-card"
                   >
                     <div className="category-card__media">
-                      <img src={catWorks[0].image} alt={c.name} loading="lazy" />
+                      <img src={thumb} alt={c.name} loading="lazy" />
                     </div>
                     <div className="category-card__body">
                       <span className="category-card__count">{catWorks.length} Original Works</span>
