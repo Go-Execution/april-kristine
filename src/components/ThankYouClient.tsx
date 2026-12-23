@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { formatUSD } from '@/data/catalog';
 import { useStore, type OrderRecord } from '@/context/StoreContext';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function ThankYouClient() {
   const searchParams = useSearchParams();
@@ -48,6 +49,9 @@ export default function ThankYouClient() {
       <section className="section section--linen watermark-linen">
         <div className="container">
           <div className="thank-you-card" style={{ textAlign: 'center' }}>
+            <div style={{ marginBottom: '1.25rem', display: 'flex', justifyContent: 'center' }}>
+              <BrandLogo variant="card" />
+            </div>
             <span className="thank-you-badge">Collector Studio</span>
             <h1 className="section-title" style={{ marginBottom: '0.85rem' }}>
               Thank You for Visiting April’s Studio
@@ -84,6 +88,9 @@ export default function ThankYouClient() {
     <section className="section section--linen watermark-linen">
       <div className="container">
         <div className="thank-you-card">
+          <div style={{ marginBottom: '1.25rem' }}>
+            <BrandLogo variant="card" />
+          </div>
           <span className="thank-you-badge">&#10003; Acquisition Confirmed &middot; {order.orderId}</span>
           <h1 className="section-title" style={{ marginBottom: '0.75rem' }}>
             Thank You, {order.collectorName}

@@ -3585,9 +3585,76 @@ button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Official Brand Logo Plaque */
+.brand-plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fef7ef;
+  border: 1px solid rgba(46, 181, 178, 0.36);
+  border-radius: 3px;
+  line-height: 0;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.brand-logo:hover .brand-plaque {
+  border-color: var(--turquoise-bright);
+}
+
+.brand-plaque__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.brand-plaque--header {
+  padding: 5px 11px;
+}
+
+.brand-plaque--header .brand-plaque__img {
+  height: 52px;
+}
+
+.brand-plaque--footer {
+  padding: 10px 18px;
+}
+
+.brand-plaque--footer .brand-plaque__img {
+  height: 88px;
+}
+
+.brand-plaque--drawer {
+  padding: 5px 10px;
+}
+
+.brand-plaque--drawer .brand-plaque__img {
+  height: 46px;
+}
+
+.brand-plaque--card {
+  padding: 9px 16px;
+  border-color: rgba(155, 35, 48, 0.24);
+  box-shadow: 0 4px 16px rgba(11, 10, 10, 0.08);
+}
+
+.brand-plaque--card .brand-plaque__img {
+  height: 76px;
+}
+
 @media (max-width: 720px) {
   .contact-cards--grid {
     grid-template-columns: 1fr;
+  }
+
+  .brand-plaque--header {
+    padding: 4px 8px;
+  }
+
+  .brand-plaque--header .brand-plaque__img {
+    height: 40px;
   }
 }
 

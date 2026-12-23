@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { formatUSD } from '@/data/catalog';
 import { useStore } from '@/context/StoreContext';
+import BrandLogo from '@/components/BrandLogo';
 
 interface DbCategory {
   slug: string;
@@ -361,14 +362,17 @@ export default function AdminDashboardClient({ adminEmail }: { adminEmail: strin
     <section className="admin-shell watermark-linen">
       <div className="container">
         <div className="admin-header-bar">
-          <div>
-            <span className="eyebrow">Supabase Studio Backend</span>
-            <h1 className="section-title" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)' }}>
-              April Kristine Studio Admin
-            </h1>
-            <p style={{ margin: '0.25rem 0 0', fontSize: '0.86rem', color: 'var(--ink-muted)' }}>
-              Signed in as <strong>{adminEmail}</strong>
-            </p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+            <BrandLogo variant="card" />
+            <div>
+              <span className="eyebrow">Supabase Studio Backend</span>
+              <h1 className="section-title" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.5rem)' }}>
+                April Kristine Studio Admin
+              </h1>
+              <p style={{ margin: '0.25rem 0 0', fontSize: '0.86rem', color: 'var(--ink-muted)' }}>
+                Signed in as <strong>{adminEmail}</strong>
+              </p>
+            </div>
           </div>
           <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
             <button type="button" className="btn btn--outline-dark btn--sm" onClick={loadAll}>

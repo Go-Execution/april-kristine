@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
 import { SOCIAL_LINKS } from '@/data/catalog';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function SiteFooter() {
   const { openEmailDrawer, openCartDrawer } = useStore();
@@ -14,18 +15,8 @@ export default function SiteFooter() {
       <div className="navajo-band navajo-band--top" aria-hidden="true"></div>
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
-          <Link href="/" className="brand-logo">
-            <span className="brand-logo__mark" aria-hidden="true">
-              <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
-                <polygon points="20,2 38,20 20,38 2,20" stroke="currentColor" strokeWidth="1.6" />
-                <polygon points="20,9 31,20 20,31 9,20" stroke="#9B2330" strokeWidth="1.4" />
-                <polygon points="20,15 25,20 20,25 15,20" fill="currentColor" />
-              </svg>
-            </span>
-            <span className="brand-logo__text">
-              <span className="brand-logo__name">APRIL KRISTINE</span>
-              <span className="brand-logo__sub">NONA TSOSIE &middot; FINE ART</span>
-            </span>
+          <Link href="/" className="brand-logo" aria-label="April Kristine Nona Tsosie Artworks Home">
+            <BrandLogo variant="footer" />
           </Link>
           <p className="site-footer__bio">
             One-of-a-kind, non-duplicated Navajo fine art paintings, bespoke commissions, and sculptural works.

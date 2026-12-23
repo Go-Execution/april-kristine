@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
+import BrandLogo from '@/components/BrandLogo';
 
 const DEFAULT_STUDIO_EMAIL = 'apriltsosie@hotmail.com';
 
@@ -59,6 +60,9 @@ export default function AdminLoginClient() {
             padding: '2.4rem'
           }}
         >
+          <div style={{ marginBottom: '1.4rem' }}>
+            <BrandLogo variant="card" />
+          </div>
           <span className="eyebrow eyebrow--turquoise">Studio Management</span>
           <h1
             style={{

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { formatUSD, SOCIAL_LINKS } from '@/data/catalog';
 import { useStore } from '@/context/StoreContext';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function GlobalOverlays() {
   const {
@@ -80,7 +81,9 @@ export default function GlobalOverlays() {
         <div className="mobile-drawer__backdrop" onClick={closeAllOverlays}></div>
         <div className="mobile-drawer__panel">
           <div className="mobile-drawer__head">
-            <span className="mobile-drawer__brand">APRIL KRISTINE NONA TSOSIE</span>
+            <Link href="/" onClick={closeAllOverlays} aria-label="April Kristine Nona Tsosie Artworks Home">
+              <BrandLogo variant="drawer" />
+            </Link>
             <button type="button" className="drawer-close" onClick={closeAllOverlays} aria-label="Close menu">
               &times;
             </button>
