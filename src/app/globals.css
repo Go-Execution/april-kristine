@@ -3611,37 +3611,43 @@ button {
 }
 
 .brand-plaque--header {
-  padding: 5px 11px;
+  padding: 6px 14px;
 }
 
 .brand-plaque--header .brand-plaque__img {
-  height: 52px;
+  height: 76px;
 }
 
 .brand-plaque--footer {
-  padding: 10px 18px;
+  padding: 12px 22px;
 }
 
 .brand-plaque--footer .brand-plaque__img {
-  height: 88px;
+  height: 124px;
 }
 
 .brand-plaque--drawer {
-  padding: 5px 10px;
+  padding: 6px 12px;
 }
 
 .brand-plaque--drawer .brand-plaque__img {
-  height: 46px;
+  height: 60px;
 }
 
 .brand-plaque--card {
-  padding: 9px 16px;
+  padding: 12px 20px;
   border-color: rgba(155, 35, 48, 0.24);
   box-shadow: 0 4px 16px rgba(11, 10, 10, 0.08);
 }
 
 .brand-plaque--card .brand-plaque__img {
-  height: 76px;
+  height: 110px;
+}
+
+@media (max-width: 1240px) {
+  .main-nav__list {
+    gap: 0.85rem;
+  }
 }
 
 @media (max-width: 720px) {
@@ -3650,11 +3656,11 @@ button {
   }
 
   .brand-plaque--header {
-    padding: 4px 8px;
+    padding: 5px 10px;
   }
 
   .brand-plaque--header .brand-plaque__img {
-    height: 40px;
+    height: 54px;
   }
 }
 
